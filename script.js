@@ -229,6 +229,7 @@ window.holusAnimateVenn(document);
       updateCount();
       form.hidden = true;
       success.hidden = false;
+      window.dispatchEvent(new Event('resize')); // refit the new heading onto one line
       success.focus();
     } catch (error) {
       submit.disabled = false;
