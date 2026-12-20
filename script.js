@@ -152,7 +152,7 @@ window.holusAnimateVenn(document);
   const submitLabel = form.querySelector('[data-submit-label]');
   const message = form.querySelector('textarea[name="message"]');
   const counter = form.querySelector('[data-message-count]');
-  const topic = form.querySelector('select[name="topic"]');
+  const topics = [...form.querySelectorAll('input[name="topic"]')];
   const formId = String(window.CONTACT?.formspreeId || '').trim();
   const scriptUrl = String(window.CONTACT?.appsScriptUrl || '').trim();
   const useScript = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(scriptUrl);
@@ -168,9 +168,9 @@ window.holusAnimateVenn(document);
   if (useScript) form.action = scriptUrl;
   else if (isConfigured) form.action = `https://formspree.io/f/${formId}`;
 
-  const allowedTopics = new Set([...topic.options].map((option) => option.value).filter(Boolean));
   const requestedTopic = new URLSearchParams(window.location.search).get('topic');
-  if (allowedTopics.has(requestedTopic)) topic.value = requestedTopic;
+  const preselect = topics.find((input) => input.value === requestedTopic);
+  if (preselect) preselect.checked = true;
 
   const updateCount = () => {
     if (counter && message) counter.textContent = String(message.value.length);
@@ -189,7 +189,7 @@ window.holusAnimateVenn(document);
     if (useEmailApp) {
       if (form.querySelector('[name="_gotcha"]')?.value) return;
       const data = new FormData(form);
-      const topicLabel = topic.options[topic.selectedIndex]?.text || '';
+      const topicLabel = topics.find((input) => input.checked)?.nextElementSibling?.textContent || '';
       const body = `${data.get('message')}\n\nFirst name: ${data.get('first_name')}\nEmail: ${data.get('email')}\nTopic: ${topicLabel}`;
       const subject = `Website enquiry: ${topicLabel}`;
       window.location.href = `mailto:${replyEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
