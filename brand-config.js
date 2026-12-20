@@ -24,7 +24,7 @@
   const CONTACT = Object.freeze({
     // Google Apps Script web app URL (see tools/contact-form/SETUP.md), e.g.
     // 'https://script.google.com/macros/s/XXXX/exec'. Leave null to hide the form.
-    appsScriptUrl: null,
+    appsScriptUrl: 'https://script.google.com/macros/s/AKfycbx7uOMu_RC3sn9Sc47GigbJkN70UPlPNtikVx2RbJdjb3xz1Z6Vv4ZGULPa9BgTcJ1xIg/exec',
     formspreeId: null,
     replyEmail: 'hello@holus.ca'
   });
