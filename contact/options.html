@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en-CA">
+<head><meta name="robots" content="noindex, nofollow"><script>window.__HB='../';</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preview · Contact form options | hōlus.</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@300;600;700;800&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../brand-config.js?v=20261220c" defer></script>
+  <script src="../script.js?v=20261220c" defer></script>
+  <style>
+    :root{--grad:linear-gradient(90deg,#71836d 0%,#8aa3b0 30%,#9c8aa2 55%,#b4877b 78%,#c7b07a 100%);--soft:#f5f5f7;--hair:#e8e8ed;--grey:#6e6e73}
+    .opt-intro{padding:clamp(2.5rem,5vw,4rem) 0 1rem}
+    .opt-intro h1{font-size:clamp(2.2rem,4.6vw,3.6rem);max-width:none}
+    .opt-intro p{margin:.8rem 0 0;color:var(--grey)}
+    .opt-jump{position:sticky;top:4.6rem;z-index:5;display:flex;gap:.4rem;flex-wrap:wrap;padding:.8rem 0;background:rgba(255,255,255,.9);backdrop-filter:blur(10px)}
+    .opt-jump a{padding:.45rem .95rem;border-radius:999px;background:var(--soft);color:#16191c;font:700 .82rem Manrope,sans-serif;text-decoration:none}
+    .opt-jump a:hover{background:#16191c;color:#fff}
+    .opt{padding:clamp(2rem,4vw,3rem) 0;border-top:1px solid var(--hair);scroll-margin-top:8rem}
+    .opt-label{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;margin:0 0 1.4rem}
+    .opt-label b{padding:.3rem .75rem;border-radius:999px;background:#16191c;color:#fff;font:800 .74rem Manrope,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+    .opt-label span{font:700 1.05rem Manrope,sans-serif;letter-spacing:-.02em}
+    .opt-label small{flex-basis:100%;color:var(--grey);font-size:.92rem}
+    .opt h2{font-size:clamp(1.8rem,3.4vw,2.7rem);max-width:none;line-height:1.05}
+    .opt h2 em,.opt .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+    .lead{margin:.5rem 0 0;color:var(--grey)}
+    .preview-msg{margin:.6rem 0 0;color:var(--grey);font-size:.85rem;min-height:1.2em}
+    .privacy{display:flex;gap:.6rem;align-items:flex-start;margin:1.3rem 0 0;padding:.75rem 1rem;border-radius:14px;background:#eef2ed;color:#4b5d49;font-size:.86rem;line-height:1.5}
+    .privacy::before{content:"";flex:none;width:8px;height:8px;margin-top:.45rem;border-radius:50%;background:#71836d}
+    .consent{display:flex;gap:.6rem;align-items:flex-start;margin:1.1rem 0 0;color:var(--grey);font-size:.86rem;line-height:1.5}
+    .consent input{margin-top:.25rem;accent-color:#16191c}
+    .consent a{color:#16191c;font-weight:600}
+    .send{margin-top:1.3rem}
+    .chips{display:flex;flex-wrap:wrap;gap:.5rem}
+    .chip{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border:1px solid var(--hair);border-radius:999px;background:#fff;color:#16191c;font:600 .88rem Inter,sans-serif;cursor:pointer;transition:all .2s}
+    .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,#71836d)}
+    .chip:hover{border-color:#16191c}
+    .chip[aria-pressed="true"]{background:#16191c;border-color:#16191c;color:#fff}
+    .chip:nth-child(1){--dot:#71836d}.chip:nth-child(2){--dot:#8aa3b0}.chip:nth-child(3){--dot:#9c8aa2}.chip:nth-child(4){--dot:#b4877b}.chip:nth-child(5){--dot:#c7b07a}.chip:nth-child(6){--dot:#243341}
+    .chip[aria-pressed="true"]::before{background:#fff}
+
+    /* 1 · Soft card */
+    .o1-wrap{padding:clamp(1.2rem,3vw,2.5rem);border-radius:32px;background:var(--soft)}
+    .o1-card{max-width:44rem;margin:0 auto;padding:clamp(1.5rem,4vw,2.8rem);border-radius:28px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 50px rgba(0,0,0,.05)}
+    .o1-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.4rem}
+    .o1 .f{display:flex;flex-direction:column;gap:.4rem;margin-top:.9rem}
+    .o1-row .f{margin-top:0}
+    .o1 label.l,.o1 .l{font:700 .8rem Manrope,sans-serif;color:#16191c}
+    .o1 input[type=text],.o1 input[type=email],.o1 textarea{width:100%;padding:.9rem 1rem;border:1px solid transparent;border-radius:14px;background:var(--soft);font-size:.98rem;transition:all .2s}
+    .o1 input:focus,.o1 textarea:focus{outline:0;border-color:#16191c;background:#fff}
+    .o1 textarea{min-height:8rem;resize:vertical}
+
+    /* 2 · Topic tiles */
+    .o2-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.5rem}
+    .tile{display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;border:0;border-radius:22px;background:var(--bg,#f5f5f7);text-align:left;cursor:pointer;transition:transform .2s,box-shadow .2s}
+    .tile img{width:64px;height:54px;object-fit:contain;flex:none}
+    .tile strong{display:block;font:700 .98rem/1.25 Manrope,sans-serif;color:#16191c;letter-spacing:-.02em}
+    .tile small{display:block;margin-top:.15rem;color:var(--grey);font-size:.8rem;line-height:1.35}
+    .tile:hover{transform:translateY(-3px)}
+    .tile[aria-pressed="true"]{box-shadow:0 0 0 2px #16191c,0 14px 30px rgba(22,25,28,.1)}
+    .tile:nth-child(1){--bg:#eef2ed}.tile:nth-child(2){--bg:#e8eef1}.tile:nth-child(3){--bg:#efeaf1}.tile:nth-child(4){--bg:#f3e9e5}.tile:nth-child(5){--bg:#f4efe2}.tile:nth-child(6){--bg:#eceef0}
+    .o2-details{display:grid;grid-template-columns:1fr 1fr;gap:.9rem 1.4rem;margin-top:1.6rem;padding-top:1.4rem;border-top:1px solid var(--hair)}
+    .o2-details .full{grid-column:1/-1}
+    .o2 .f label{display:block;margin-bottom:.3rem;font:700 .8rem Manrope,sans-serif}
+    .o2 input:not([type=checkbox]),.o2 textarea{width:100%;padding:.75rem 0;border:0;border-bottom:1.5px solid var(--hair);background:none;font-size:1rem}
+    .o2 input:focus,.o2 textarea:focus{outline:0;border-bottom-color:#16191c}
+    .o2 textarea{min-height:6rem;resize:vertical}
+    .o2-chosen{margin:0;color:var(--grey);font-size:.9rem}
+    .o2-chosen b{color:#16191c}
+
+    /* 3 · Conversation */
+    .o3{background:#fff}
+    .o3-box{max-width:54rem}
+    .o3-sentence{margin:1.6rem 0 0;font:600 clamp(1.35rem,2.8vw,2.1rem)/1.75 Manrope,sans-serif;letter-spacing:-.03em;color:#16191c}
+    .o3-sentence input,.o3-sentence select{display:inline-block;min-width:0;padding:0 .2rem;border:0;border-bottom:2px solid #c7d2c4;background:none;color:#4b5d49;font:inherit;letter-spacing:inherit;vertical-align:baseline;transition:border-color .2s}
+    .o3-sentence input:focus,.o3-sentence select:focus{outline:0;border-bottom-color:#16191c}
+    .o3-sentence input::placeholder{color:#a1a1a6}
+    .o3-name{width:8.5em}.o3-email{width:11em}
+    .o3-sentence select{appearance:none;-webkit-appearance:none;padding-right:1.1em;cursor:pointer;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%234b5d49' stroke-width='2' fill='none'/%3E%3C/svg%3E") right .1em center/.5em no-repeat}
+    .o3 textarea{width:100%;min-height:7rem;margin-top:1.2rem;padding:1rem 1.1rem;border:1.5px solid var(--hair);border-radius:18px;font-size:1rem;resize:vertical}
+    .o3 textarea:focus{outline:0;border-color:#16191c}
+    .o3-foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+
+    /* 4 · Dark panel */
+    .o4-card{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);overflow:hidden;border-radius:32px;background:#fff;box-shadow:0 0 0 1px var(--hair)}
+    .o4-side{position:relative;padding:clamp(1.8rem,4vw,3rem);background:#16191c;color:#fff;overflow:hidden}
+    .o4-side::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--grad)}
+    .o4-side h2{color:#fff}
+    .o4-side .lead{color:#a1a1a6}
+    .o4-steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1.2rem}
+    .o4-steps li{display:grid;grid-template-columns:2.2rem 1fr;gap:.9rem;align-items:start}
+    .o4-steps b{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:rgba(255,255,255,.1);font:800 .9rem Manrope,sans-serif}
+    .o4-steps li:nth-child(1) b{color:#c7d2c4}.o4-steps li:nth-child(2) b{color:#8aa3b0}.o4-steps li:nth-child(3) b{color:#c7b07a}
+    .o4-steps strong{display:block;font:700 1rem Manrope,sans-serif}
+    .o4-steps span{color:#a1a1a6;font-size:.88rem;line-height:1.5}
+    .o4-jane{margin:2rem 0 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);color:#a1a1a6;font-size:.84rem;line-height:1.5}
+    .o4-form{padding:clamp(1.8rem,4vw,3rem)}
+    .fl{position:relative;margin-top:.9rem}
+    .fl input,.fl select,.fl textarea{width:100%;padding:1.45rem 1rem .55rem;border:1px solid #d2d2d7;border-radius:14px;background:#fff;font-size:.98rem;appearance:none;-webkit-appearance:none}
+    .fl textarea{min-height:8rem;resize:vertical}
+    .fl label{position:absolute;left:1rem;top:1.05rem;color:var(--grey);font-size:.98rem;pointer-events:none;transition:all .15s}
+    .fl input:focus,.fl select:focus,.fl textarea:focus{outline:0;border-color:#16191c;box-shadow:0 0 0 3px rgba(22,25,28,.08)}
+    .fl input:focus+label,.fl input:not(:placeholder-shown)+label,.fl textarea:focus+label,.fl textarea:not(:placeholder-shown)+label,.fl select+label{top:.5rem;font-size:.72rem;font-weight:600;color:#16191c}
+    .fl select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%2316191c' stroke-width='2' fill='none'/%3E%3C/svg%3E") right 1rem center/.75rem no-repeat}
+    .o4-two{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+    .o4-two .fl{margin-top:0}
+    .o4-form .send{width:100%}
+
+    /* 5 · Step by step */
+    .o5-card{max-width:42rem;margin:0 auto;padding:clamp(1.6rem,4vw,2.8rem);border-radius:32px;background:var(--soft)}
+    .o5-top{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+    .o5-count{color:var(--grey);font:700 .8rem Manrope,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+    .o5-bar{height:6px;margin:.8rem 0 1.8rem;border-radius:99px;background:#e2e2e7;overflow:hidden}
+    .o5-bar i{display:block;height:100%;width:33.3%;border-radius:99px;background:var(--grad);transition:width .4s ease}
+    .o5-step[hidden]{display:none}
+    .o5-step h3{font-size:clamp(1.4rem,2.6vw,1.9rem);letter-spacing:-.035em}
+    .o5-step .chips{margin-top:1.2rem}
+    .o5-step .chip{background:#fff}
+    .o5-step .chip[aria-pressed="true"]{background:#16191c}
+    .o5 input:not([type=checkbox]),.o5 textarea{width:100%;margin-top:.9rem;padding:1rem 1.1rem;border:1px solid transparent;border-radius:16px;background:#fff;font-size:1rem}
+    .o5 input:focus,.o5 textarea:focus{outline:0;border-color:#16191c}
+    .o5 textarea{min-height:8rem;resize:vertical}
+    .o5-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.6rem}
+    .o5-back{padding:.6rem 0;border:0;background:none;color:var(--grey);font:700 .9rem Manrope,sans-serif;cursor:pointer}
+    .o5-back[disabled]{visibility:hidden}
+
+    @media (max-width:760px){
+      .opt-jump{top:4rem}
+      .o1-row,.o2-details,.o4-two{grid-template-columns:1fr}
+      .o2-grid{grid-template-columns:1fr 1fr}
+      .tile{flex-direction:column;align-items:flex-start;gap:.4rem}
+      .tile small{display:none}
+      .o4-card{grid-template-columns:1fr}
+      .o3-name,.o3-email{width:100%}
+      .o3-sentence select{max-width:100%}
+    }
+  </style>
+</head>
+<body class="contact-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="nav-shell">
+      <a class="brand" href="../index.html" aria-label="hōlus. Nutrition Counselling home">
+        <span class="brand-lockup">
+          <span class="brand-wordmark" aria-label="hōlus.">hōlus.</span>
+          <span class="brand-descriptor">Nutrition Counselling</span>
+        </span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">Toggle menu</span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <a href="../about/index.html">About</a>
+        <a href="../nutritional-counselling/index.html">Services</a>
+        <a href="../nutrition-behaviour-change/index.html">Approach</a>
+        <a href="../digest/index.html">Digest</a>
+        <a href="../contact/index.html" aria-current="page">Contact</a>
+        <a class="button button-small" href="../contact/index.html?topic=initial-consultation">Book a consultation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="section-shell">
+      <div class="opt-intro">
+        <p class="eyebrow">Design options</p>
+        <h1>Five looks for the contact form.</h1>
+        <p>Try each one. Nothing on this page sends a message.</p>
+      </div>
+      <nav class="opt-jump" aria-label="Options">
+        <a href="#o1">1 · Soft card</a><a href="#o2">2 · Topic tiles</a><a href="#o3">3 · Conversation</a><a href="#o4">4 · Dark panel</a><a href="#o5">5 · Step by step</a>
+      </nav>
+
+      <!-- OPTION 1 -->
+      <section class="opt o1" id="o1">
+        <div class="opt-label"><b>Option 1</b><span>Soft card</span><small>Closest to what you have, but warmer: a rounded card on a light grey band, filled fields and topic buttons with your palette colours instead of a dropdown.</small></div>
+        <div class="o1-wrap">
+          <form class="o1-card" data-preview>
+            <p class="eyebrow">General enquiries</p>
+            <h2>How can I <em>help?</em></h2>
+            <p class="lead">A few details are enough to point you in the right direction.</p>
+            <div class="o1-row">
+              <div class="f"><label class="l" for="o1n">First name</label><input id="o1n" type="text" autocomplete="given-name"></div>
+              <div class="f"><label class="l" for="o1e">Email</label><input id="o1e" type="email" autocomplete="email"></div>
+            </div>
+            <div class="f"><span class="l">What can I help with?</span>
+              <div class="chips" data-single>
+                <button type="button" class="chip" aria-pressed="false">Free 15-minute chat</button><button type="button" class="chip" aria-pressed="false">Initial consultation</button><button type="button" class="chip" aria-pressed="false">Follow-up</button><button type="button" class="chip" aria-pressed="false">Nutrition package</button><button type="button" class="chip" aria-pressed="false">Nutrition testing</button><button type="button" class="chip" aria-pressed="false">General question</button>
+              </div>
+            </div>
+            <div class="f"><label class="l" for="o1m">Your question</label><textarea id="o1m"></textarea></div>
+            <p class="privacy">Please keep health details out of this form. Existing clients, use Jane for anything clinical.</p>
+            <label class="consent"><input type="checkbox"><span>I consent to Hōlus using these details to reply to me. I have read the <a href="../practice-policies.html#privacy">Privacy Policy</a>.</span></label>
+            <button class="button send" type="submit">Send enquiry</button>
+            <p class="preview-msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- OPTION 2 -->
+      <section class="opt o2" id="o2">
+        <div class="opt-label"><b>Option 2</b><span>Topic tiles</span><small>People start by tapping what they need, shown with your soft icons in pastel tints. The details sit underneath with simple underline fields.</small></div>
+        <form data-preview>
+          <h2>What brings you <em>here?</em></h2>
+          <p class="lead">Pick the one that fits best, then add a few details.</p>
+          <div class="o2-grid" data-single data-chosen="#o2c">
+            <button type="button" class="tile" aria-pressed="false"><img src="../assets/illustrations-soft/object-bubbles.svg" alt=""><span><strong>Free 15-minute chat</strong><small>See if we’re a good fit</small></span></button>
+            <button type="button" class="tile" aria-pressed="false"><img src="../assets/illustrations-soft/object-calendar.svg" alt=""><span><strong>Initial consultation</strong><small>Start working together</small></span></button>
+            <button type="button" class="tile" aria-pressed="false"><img src="../assets/illustrations-soft/object-checklist.svg" alt=""><span><strong>Follow-up</strong><small>For existing clients</small></span></button>
+            <button type="button" class="tile" aria-pressed="false"><img src="../assets/illustrations-soft/object-sprout.svg" alt=""><span><strong>Nutrition package</strong><small>Ongoing support</small></span></button>
+            <button type="button" class="tile" aria-pressed="false"><img src="../assets/illustrations-soft/object-magnifier.svg" alt=""><span><strong>Nutrition testing</strong><small>Questions about testing</small></span></button>
+            <button type="button" class="tile" aria-pressed="false"><img src="../assets/illustrations-soft/object-signpost.svg" alt=""><span><strong>Something else</strong><small>Any general question</small></span></button>
+          </div>
+          <div class="o2-details">
+            <p class="o2-chosen full" id="o2c">Choose a topic above.</p>
+            <div class="f"><label for="o2n">First name</label><input id="o2n" type="text" autocomplete="given-name"></div>
+            <div class="f"><label for="o2e">Email</label><input id="o2e" type="email" autocomplete="email"></div>
+            <div class="f full"><label for="o2m">Your question</label><textarea id="o2m"></textarea></div>
+            <div class="full">
+              <p class="privacy" style="margin-top:0">Please keep health details out of this form. Existing clients, use Jane for anything clinical.</p>
+              <label class="consent"><input type="checkbox"><span>I consent to Hōlus using these details to reply to me. I have read the <a href="../practice-policies.html#privacy">Privacy Policy</a>.</span></label>
+              <button class="button send" type="submit">Send enquiry</button>
+              <p class="preview-msg" aria-live="polite"></p>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- OPTION 3 -->
+      <section class="opt o3" id="o3">
+        <div class="opt-label"><b>Option 3</b><span>Conversation</span><small>The form reads like a short note to you, with the blanks filled in as people type. Personal and calm, with very little on the page.</small></div>
+        <form class="o3-box" data-preview>
+          <h2>Say <em>hello.</em></h2>
+          <p class="o3-sentence">
+            Hi Juliana, my name is <input class="o3-name" type="text" placeholder="first name" aria-label="First name" autocomplete="given-name">.
+            I’d like to ask about <select aria-label="Topic"><option>a free 15-minute chat</option><option>an initial consultation</option><option>a follow-up</option><option>a nutrition package</option><option>nutrition testing</option><option>something else</option></select>.
+            You can reach me at <input class="o3-email" type="email" placeholder="your email" aria-label="Email" autocomplete="email">.
+          </p>
+          <textarea aria-label="Your question" placeholder="Anything else you’d like me to know? (no health details, please)"></textarea>
+          <label class="consent"><input type="checkbox"><span>I consent to Hōlus using these details to reply to me. I have read the <a href="../practice-policies.html#privacy">Privacy Policy</a>. Existing clients, please use Jane for anything clinical.</span></label>
+          <div class="o3-foot"><button class="button send" type="submit">Send my note</button><p class="preview-msg" aria-live="polite"></p></div>
+        </form>
+      </section>
+
+      <!-- OPTION 4 -->
+      <section class="opt o4" id="o4">
+        <div class="opt-label"><b>Option 4</b><span>Dark panel</span><small>A bold split card: charcoal side with what happens after someone writes, and a clean form with labels that float up as you type. Your colour gradient runs along the bottom edge.</small></div>
+        <div class="o4-card">
+          <div class="o4-side">
+            <p class="eyebrow" style="color:#a1a1a6">Contact</p>
+            <h2>Let’s <span class="grad">talk.</span></h2>
+            <p class="lead">Here’s what happens after you send a note.</p>
+            <ol class="o4-steps">
+              <li><b>1</b><div><strong>I read it myself</strong><span>Every message comes straight to me.</span></div></li>
+              <li><b>2</b><div><strong>I reply by email</strong><span>With answers, or a few times for a chat.</span></div></li>
+              <li><b>3</b><div><strong>You book in Jane</strong><span>If it feels like a fit, booking and intake are done securely there.</span></div></li>
+            </ol>
+            <p class="o4-jane">Already a client? Use the secure Jane link in your appointment email for anything clinical.</p>
+          </div>
+          <form class="o4-form" data-preview>
+            <div class="o4-two">
+              <div class="fl"><input id="o4n" type="text" placeholder=" " autocomplete="given-name"><label for="o4n">First name</label></div>
+              <div class="fl"><input id="o4e" type="email" placeholder=" " autocomplete="email"><label for="o4e">Email</label></div>
+            </div>
+            <div class="fl"><select id="o4t"><option>Free 15-minute introductory chat</option><option>Initial consultation</option><option>Follow-up for an existing client</option><option>Personalized nutrition package</option><option>Nutrition testing question</option><option>General question</option></select><label for="o4t">What can I help with?</label></div>
+            <div class="fl"><textarea id="o4m" placeholder=" "></textarea><label for="o4m">Your question</label></div>
+            <p class="privacy">Please keep health details out of this form.</p>
+            <label class="consent"><input type="checkbox"><span>I consent to Hōlus using these details to reply to me. I have read the <a href="../practice-policies.html#privacy">Privacy Policy</a>.</span></label>
+            <button class="button send" type="submit">Send enquiry</button>
+            <p class="preview-msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- OPTION 5 -->
+      <section class="opt o5" id="o5">
+        <div class="opt-label"><b>Option 5</b><span>Step by step</span><small>One question at a time with a colour progress bar. Feels light and guided, especially on phones.</small></div>
+        <form class="o5-card" data-preview data-steps>
+          <div class="o5-top"><span class="o5-count">Step <span data-n>1</span> of 3</span></div>
+          <div class="o5-bar"><i data-bar></i></div>
+          <div class="o5-step">
+            <h3>What can I help with?</h3>
+            <div class="chips" data-single>
+              <button type="button" class="chip" aria-pressed="false">Free 15-minute chat</button><button type="button" class="chip" aria-pressed="false">Initial consultation</button><button type="button" class="chip" aria-pressed="false">Follow-up</button><button type="button" class="chip" aria-pressed="false">Nutrition package</button><button type="button" class="chip" aria-pressed="false">Nutrition testing</button><button type="button" class="chip" aria-pressed="false">General question</button>
+            </div>
+          </div>
+          <div class="o5-step" hidden>
+            <h3>How can I reach you?</h3>
+            <input type="text" placeholder="First name" aria-label="First name" autocomplete="given-name">
+            <input type="email" placeholder="Email" aria-label="Email" autocomplete="email">
+          </div>
+          <div class="o5-step" hidden>
+            <h3>What would you like to ask?</h3>
+            <textarea aria-label="Your question" placeholder="Your question"></textarea>
+            <p class="privacy">Please keep health details out of this form. Existing clients, use Jane for anything clinical.</p>
+            <label class="consent"><input type="checkbox"><span>I consent to Hōlus using these details to reply to me. I have read the <a href="../practice-policies.html#privacy">Privacy Policy</a>.</span></label>
+          </div>
+          <div class="o5-nav">
+            <button type="button" class="o5-back" data-back disabled>← Back</button>
+            <button type="button" class="button" data-next>Next</button>
+          </div>
+          <p class="preview-msg" aria-live="polite"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="section-shell footer-inner">
+      <div><p>© <span id="year"></span> Hōlus Nutrition Counselling</p></div>
+      <nav class="footer-links" aria-label="Practice information">
+        <a href="../practice-policies.html#privacy">Privacy Policy</a>
+        <a href="../faq/index.html">FAQ</a>
+        <a href="../contact/index.html">Contact</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    // Preview behaviour only: nothing here sends anything.
+    document.querySelectorAll('[data-single]').forEach(function (group) {
+      group.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        group.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        var out = group.dataset.chosen && document.querySelector(group.dataset.chosen);
+        if (out) out.innerHTML = 'Topic: <b>' + b.querySelector('strong').textContent + '</b>';
+      });
+    });
+    document.querySelectorAll('form[data-preview]').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var m = f.querySelector('.preview-msg'); if (m) m.textContent = 'Preview only. Nothing was sent.';
+      });
+    });
+    document.querySelectorAll('[data-steps]').forEach(function (f) {
+      var steps = f.querySelectorAll('.o5-step'), i = 0;
+      var next = f.querySelector('[data-next]'), back = f.querySelector('[data-back]');
+      function show() {
+        steps.forEach(function (s, k) { s.hidden = k !== i; });
+        f.querySelector('[data-n]').textContent = i + 1;
+        f.querySelector('[data-bar]').style.width = ((i + 1) / steps.length * 100) + '%';
+        back.disabled = i === 0;
+        next.textContent = i === steps.length - 1 ? 'Send enquiry' : 'Next';
+        f.querySelector('.preview-msg').textContent = '';
+      }
+      next.addEventListener('click', function () {
+        if (i < steps.length - 1) { i++; show(); }
+        else f.querySelector('.preview-msg').textContent = 'Preview only. Nothing was sent.';
+      });
+      back.addEventListener('click', function () { if (i > 0) { i--; show(); } });
+    });
+  </script>
+  <script src="../fit-headings.js" defer></script><script src="../reveal.js" defer></script>
+</body>
+</html>
