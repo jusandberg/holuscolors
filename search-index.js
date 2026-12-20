@@ -284,6 +284,15 @@
     },
 
     {
+      id: 'course-build-your-plate',
+      type: 'Course',
+      title: 'Free course: Build your plate',
+      summary: 'An 8-minute course on the Canada’s Food Guide plate and the habits that make it easier, with practice and a take-home sheet.',
+      url: '/courses/build-your-plate/',
+      keywords: ['free course', 'course', 'learn', 'plate', 'Canada’s Food Guide', 'balanced plate', 'healthy eating habits', 'meal planning']
+    },
+
+    {
       id: 'service-initial-consultation',
       type: 'Service',
       title: 'Nutrition & Health Behaviour Consultation',
