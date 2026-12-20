@@ -137,9 +137,10 @@ window.holusAnimateVenn(document);
   io.observe(network);
 })();
 
-// Guided general-enquiry form. The form remains safely hidden until a Google
-// Apps Script web app URL (or a Formspree ID) is configured in brand-config.js. Local preview mode is visual
-// only and never transmits what is typed.
+// Guided general-enquiry form. With a Google Apps Script web app URL or a
+// Formspree ID in brand-config.js, it sends directly. Without one, it is still
+// shown, and Send opens the visitor's email app with the enquiry filled in.
+// Local preview mode is visual only and never transmits what is typed.
 (function () {
   const form = document.querySelector('[data-enquiry-form]');
   if (!form) return;
@@ -159,7 +160,8 @@ window.holusAnimateVenn(document);
   const isLocal = ['127.0.0.1', 'localhost'].includes(window.location.hostname);
   const isPreview = isLocal && new URLSearchParams(window.location.search).get('preview') === 'form';
 
-  if (!isConfigured && !isPreview) return;
+  const useEmailApp = !isConfigured && !isPreview;
+  const replyEmail = String(window.CONTACT?.replyEmail || 'hello@holus.ca').trim();
 
   fallback?.setAttribute('hidden', '');
   form.removeAttribute('hidden');
@@ -183,6 +185,17 @@ window.holusAnimateVenn(document);
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (!form.reportValidity()) return;
+
+    if (useEmailApp) {
+      if (form.querySelector('[name="_gotcha"]')?.value) return;
+      const data = new FormData(form);
+      const topicLabel = topic.options[topic.selectedIndex]?.text || '';
+      const body = `${data.get('message')}\n\nFirst name: ${data.get('first_name')}\nEmail: ${data.get('email')}\nTopic: ${topicLabel}`;
+      const subject = `Website enquiry: ${topicLabel}`;
+      window.location.href = `mailto:${replyEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      if (status) status.textContent = `Your email app should open with your message ready to send. If it doesn’t, email ${replyEmail}.`;
+      return;
+    }
 
     submit.disabled = true;
     form.setAttribute('aria-busy', 'true');
