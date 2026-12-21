@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hōlus. Teaching hub</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@400;600;700;800&display=swap">
+<style>
+body{margin:0;background:#ffffff;color:#243341;font:400 16px/1.55 Inter,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+a{color:#4b5d49}a:hover{color:#243341}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #a9b8a5;outline-offset:2px}
+@media(max-width:699px){header>div>div:nth-child(2),header button{display:none!important}}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column;background:#ffffff">
+  <header style="position:sticky;top:0;z-index:20;background:#fff;padding:14px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;border-bottom:1px solid #dfe4de">
+    <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+      <div style="font:400 26px/1 Manrope,sans-serif;letter-spacing:-.04em">hōlus.</div>
+      <div style="font:600 16px/1.3 Manrope,sans-serif;color:#4b5d49">Reading a nutrition label</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+      <a href="index.html" style="display:inline-flex;align-items:center;gap:7px;border-radius:999px;background:#243341;color:#fff;padding:0 18px;height:44px;font:700 15px Manrope,sans-serif;text-decoration:none" style-hover="background:#16191c;color:#fff"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19Z" fill="currentColor"></path></svg>Home</a>
+      <button type="button" onClick="{{ toggleFs }}" style="border:1px solid #dfe4de;border-radius:999px;background:#fff;color:#243341;padding:8px 15px;font-weight:600;font-size:14px" style-hover="background:#eef2ed;border-color:#71836d">Present full screen</button>
+    </div>
+  </header>
+
+  <main style="flex:1;width:100%;max-width:1440px;margin:0 auto;padding:clamp(16px,2.5vw,32px) clamp(16px,3vw,40px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px);align-items:start">
+
+    <div style="display:flex;flex-direction:column;align-items:center;gap:18px;padding:clamp(16px,3vw,32px);border-radius:28px;background:radial-gradient(circle at 50% 40%,#ffffff 0,#f7f8f6 60%,#eef2ed 100%);border:1px solid #dfe4de">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+        <sc-for list="{{ productChips }}" as="pc" hint-placeholder-count="4">
+          <button type="button" onClick="{{ pc.pick }}" aria-pressed="{{ pc.pressed }}" style="height:36px;padding:0 14px;border:1px solid {{ pc.edge }};border-radius:999px;background:{{ pc.bg }};color:{{ pc.fg }};font:600 14px Manrope,sans-serif">{{ pc.name }}</button>
+        </sc-for>
+      </div>
+
+      <div style="width:min(100%,380px);padding:10px 12px 12px;background:#fff;border:2px solid #111;color:#111;font-family:'Helvetica Neue',Helvetica,sans-serif;box-shadow:0 18px 40px rgba(36,51,65,.12)">
+        <div style="font-weight:800;font-size:30px;line-height:1;letter-spacing:-.01em">Nutrition Facts</div>
+        <div style="font-weight:800;font-size:22px;line-height:1.1;margin-bottom:4px">Valeur nutritive</div>
+        <button type="button" onClick="{{ pickServing }}" style="display:block;width:100%;text-align:left;margin:0 -6px;padding:3px 6px;border:2px solid {{ servingEdge }};border-radius:6px;background:{{ servingBg }};color:#111;font:400 15px/1.3 'Helvetica Neue',Helvetica,sans-serif" style-hover="background:#eef2ed">
+          Per {{ servingLabel }}<br>pour {{ servingLabel }}
+        </button>
+        <div style="height:8px;background:#111;margin:4px 0 2px"></div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px">
+          <button type="button" onClick="{{ pickCalories }}" style="flex:1;text-align:left;margin-left:-6px;padding:2px 6px;border:2px solid {{ calEdge }};border-radius:6px;background:{{ calBg }};color:#111;font:800 26px/1.1 'Helvetica Neue',Helvetica,sans-serif" style-hover="background:#eef2ed">Calories {{ cal }}</button>
+          <button type="button" onClick="{{ pickDv }}" style="margin-right:-6px;padding:2px 6px;border:2px solid {{ dvEdge }};border-radius:6px;background:{{ dvBg }};color:#111;text-align:right;font:700 13px/1.15 'Helvetica Neue',Helvetica,sans-serif" style-hover="background:#eef2ed">% Daily Value*<br>% valeur quotidienne*</button>
+        </div>
+        <div style="height:4px;background:#111;margin:3px 0 0"></div>
+        <sc-for list="{{ rows }}" as="r" hint-placeholder-count="12">
+          <button type="button" onClick="{{ r.pick }}" style="display:flex;width:calc(100% + 12px);margin:0 -6px;justify-content:space-between;gap:8px;padding:3px 6px 3px {{ r.pad }};border:2px solid {{ r.edge }};border-top:{{ r.top }};border-radius:6px;background:{{ r.bg }};color:#111;font:400 15px/1.3 'Helvetica Neue',Helvetica,sans-serif;text-align:left" style-hover="background:#eef2ed">
+            <span><b style="font-weight:{{ r.weight }}">{{ r.label }}</b> {{ r.amount }}</span><b>{{ r.pctText }}</b>
+          </button>
+        </sc-for>
+        <div style="height:4px;background:#111;margin:2px 0 4px"></div>
+        <div style="font-size:12px;line-height:1.3">*5% or less is <b>a little</b>, 15% or more is <b>a lot</b><br>*5% ou moins c’est <b>peu</b>, 15% ou plus c’est <b>beaucoup</b></div>
+      </div>
+
+      <sc-if value="{{ hasHigh }}" hint-placeholder-val="{{ false }}">
+        <div style="display:flex;align-items:center;gap:14px">
+          <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border:2px solid #111;border-radius:6px;background:#fff;color:#111;font-family:'Helvetica Neue',Helvetica,sans-serif">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="6.5" style="fill:none;stroke:#111;stroke-width:2.5"></circle><path d="M15 15 L21 21" style="stroke:#111;stroke-width:3;stroke-linecap:round"></path></svg>
+            <div style="line-height:1.1"><b style="font-size:13px">HIGH IN</b><br><span style="font-size:13px;font-weight:700">{{ highList }}</span></div>
+          </div>
+          <p style="margin:0;max-width:30ch;color:#596166;font-size:13px">This symbol now appears on the front of packaged foods that are high in saturated fat, sugars or sodium.</p>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <span style="color:#4b5d49;font:800 11px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase">You eat</span>
+        <sc-for list="{{ servingChips }}" as="sv" hint-placeholder-count="4">
+          <button type="button" onClick="{{ sv.pick }}" aria-pressed="{{ sv.pressed }}" style="height:36px;min-width:44px;padding:0 14px;border:1px solid {{ sv.edge }};border-radius:999px;background:{{ sv.bg }};color:{{ sv.fg }};font:600 14px Manrope,sans-serif">{{ sv.label }}</button>
+        </sc-for>
+        <span style="color:#596166;font-size:14px">serving{{ plural }}</span>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:14px">
+        <span style="display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:#eef2ed;color:#4b5d49;font:700 13px Manrope,sans-serif"><i style="width:8px;height:8px;border-radius:50%;background:#71836d"></i>{{ ex.tag }}</span>
+        <h1 style="margin:0;font:700 clamp(28px,3.2vw,42px)/1.08 Manrope,sans-serif;letter-spacing:-.03em;text-wrap:balance">{{ ex.title }}</h1>
+        <p style="margin:0;max-width:52ch;color:#596166;font-size:18px;line-height:1.6;text-wrap:pretty">{{ ex.body }}</p>
+      </div>
+
+      <sc-if value="{{ meter.on }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:16px 18px;border:1px solid #dfe4de;border-radius:18px;background:#fff">
+          <div style="display:flex;justify-content:space-between;gap:12px;margin-bottom:10px">
+            <b style="font:700 15px Manrope,sans-serif">{{ meter.name }}: {{ meter.pct }}% of a day’s worth</b>
+            <span style="color:{{ meter.color }};font:800 14px Manrope,sans-serif">{{ meter.verdict }}</span>
+          </div>
+          <div style="position:relative;height:18px;border-radius:999px;background:linear-gradient(90deg,#dfe9d6 0 12.5%,#f3ead2 12.5% 37.5%,#f3d9cf 37.5% 100%)">
+            <div style="position:absolute;top:-5px;left:{{ meter.left }};width:4px;height:28px;margin-left:-2px;border-radius:2px;background:#243341;transition:left .5s cubic-bezier(.2,.8,.2,1)"></div>
+          </div>
+          <div style="position:relative;height:18px;margin-top:6px;color:#596166;font:600 12px Manrope,sans-serif">
+            <span style="position:absolute;left:0">0%</span><span style="position:absolute;left:12.5%;transform:translateX(-50%)">5%</span><span style="position:absolute;left:37.5%;transform:translateX(-50%)">15%</span><span style="position:absolute;right:0">40%+</span>
+          </div>
+        </div>
+      </sc-if>
+      <p style="margin:0;color:#596166;font-size:13px">Example products with typical values. Tap any line on the label to learn what it means.</p>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const DV = { fat: 75, sat: 20, fibre: 28, sugars: 100, sodium: 2300, potassium: 3400, calcium: 1300, iron: 18 };
+const P = [
+  { name: 'Granola bar', serving: '1 bar (35 g)', cal: 150, fat: 5, sat: 2, trans: 0, carb: 24, fibre: 2, sugars: 10, protein: 3, chol: 0, sodium: 95, potassium: 90, calcium: 20, iron: 0.8 },
+  { name: 'Plain Greek yogurt', serving: '¾ cup (175 g)', cal: 130, fat: 3.5, sat: 2.3, trans: 0.1, carb: 7, fibre: 0, sugars: 6, protein: 17, chol: 15, sodium: 65, potassium: 240, calcium: 200, iron: 0 },
+  { name: 'Canned soup', serving: '1 cup (250 mL)', cal: 110, fat: 2.5, sat: 1, trans: 0, carb: 17, fibre: 2, sugars: 4, protein: 5, chol: 10, sodium: 780, potassium: 300, calcium: 30, iron: 1.2 },
+  { name: 'Breakfast cereal', serving: '1 cup (40 g)', cal: 160, fat: 1.5, sat: 0.3, trans: 0, carb: 34, fibre: 5, sugars: 12, protein: 4, chol: 0, sodium: 190, potassium: 180, calcium: 30, iron: 4.5 }
+];
+const EX = {
+  serving: { tag: 'Serving size', title: 'Start with the serving size.', body: 'Every number on the label is for this amount. Compare it with how much you actually eat. If you eat twice as much, you get twice everything.' },
+  calories: { tag: 'Calories', title: 'Calories are the energy in one serving.', body: 'They tell you how much energy the serving gives, not how nourishing it is. Look at the rest of the label to see what comes with those calories.' },
+  dv: { tag: '% Daily Value', title: 'The % Daily Value is a quick shortcut.', body: 'It shows whether a serving has a little or a lot of a nutrient. 5% or less is a little. 15% or more is a lot. Use it to compare two similar products.' },
+  fat: { tag: 'Fat', title: 'Total fat includes the healthy kinds.', body: 'Fat on its own isn’t a problem. Nuts, seeds, fish and oils add healthy fats. Look more closely at the line underneath.' },
+  sat: { tag: 'Saturated + trans fat', title: 'Choose less saturated and trans fat.', body: 'These fats can raise LDL cholesterol. Aim for foods with 5% DV or less more often.' },
+  carb: { tag: 'Carbohydrate', title: 'Carbohydrate includes starch, fibre and sugars.', body: 'There’s no % Daily Value for total carbohydrate. The two lines underneath tell you more about its quality.' },
+  fibre: { tag: 'Fibre', title: 'Look for more fibre.', body: 'Fibre helps you feel full, keeps you regular and slows how fast blood sugar rises. 15% DV or more is a lot.' },
+  sugars: { tag: 'Sugars', title: 'Sugars include natural and added.', body: 'This line counts sugar from fruit and milk as well as added sugar. Check the ingredient list, where sugars are now grouped together, to spot added ones.' },
+  protein: { tag: 'Protein', title: 'Protein has no % Daily Value.', body: 'Use the grams to compare products. Protein helps you feel full and supports muscle.' },
+  chol: { tag: 'Cholesterol', title: 'Cholesterol in food.', body: 'For most people, saturated and trans fat affect blood cholesterol more than the cholesterol in food.' },
+  sodium: { tag: 'Sodium', title: 'Watch the sodium.', body: 'Most of the sodium we eat comes from packaged and restaurant foods. 15% DV or more in one serving is a lot.' },
+  potassium: { tag: 'Potassium', title: 'Potassium helps balance sodium.', body: 'Many people don’t get enough. Vegetables, fruits, legumes and dairy are good sources.' },
+  calcium: { tag: 'Calcium', title: 'Calcium for strong bones.', body: 'Look for a higher % DV, especially in dairy and fortified plant drinks.' },
+  iron: { tag: 'Iron', title: 'Iron helps carry oxygen.', body: 'Look for a higher % DV, especially in cereals and grains that are fortified.' }
+};
+const fmt = v => (Math.round(v * 10) / 10).toString();
+class Component extends DCLogic {
+  state = { p: 0, mult: 1, sel: 'serving' };
+  renderVals() {
+    const { p, mult, sel } = this.state;
+    const pr = P[p];
+    const m = k => pr[k] * mult;
+    const pct = (k, v) => Math.round(v / DV[k] * 100);
+    const selStyle = k => ({ edge: sel === k ? '#71836d' : 'transparent', bg: sel === k ? '#eef2ed' : 'transparent' });
+    const defs = [
+      ['fat', 'Fat / Lipides', `${fmt(m('fat'))} g`, pct('fat', m('fat')), 800, '6px', '1px solid #111'],
+      ['sat', 'Saturated / saturés', `${fmt(m('sat'))} g + Trans / trans ${fmt(m('trans'))} g`, pct('sat', m('sat') + m('trans')), 400, '20px', '1px solid #111'],
+      ['carb', 'Carbohydrate / Glucides', `${fmt(m('carb'))} g`, null, 800, '6px', '1px solid #111'],
+      ['fibre', 'Fibre / Fibres', `${fmt(m('fibre'))} g`, pct('fibre', m('fibre')), 400, '20px', '1px solid #111'],
+      ['sugars', 'Sugars / Sucres', `${fmt(m('sugars'))} g`, pct('sugars', m('sugars')), 400, '20px', '1px solid #111'],
+      ['protein', 'Protein / Protéines', `${fmt(m('protein'))} g`, null, 800, '6px', '1px solid #111'],
+      ['chol', 'Cholesterol / Cholestérol', `${fmt(m('chol'))} mg`, null, 800, '6px', '1px solid #111'],
+      ['sodium', 'Sodium', `${fmt(m('sodium'))} mg`, pct('sodium', m('sodium')), 800, '6px', '1px solid #111'],
+      ['potassium', 'Potassium', `${fmt(m('potassium'))} mg`, pct('potassium', m('potassium')), 800, '6px', '4px solid #111'],
+      ['calcium', 'Calcium', `${fmt(m('calcium'))} mg`, pct('calcium', m('calcium')), 800, '6px', '1px solid #111'],
+      ['iron', 'Iron / Fer', `${fmt(m('iron'))} mg`, pct('iron', m('iron')), 800, '6px', '1px solid #111']
+    ];
+    const rows = defs.map(([k, label, amount, pc, weight, pad, top]) => ({ label, amount, pctText: pc === null ? '' : `${pc} %`, weight, pad, top, ...selStyle(k), pick: () => this.setState({ sel: k }) }));
+    const row = defs.find(d => d[0] === sel);
+    let meter = { on: false };
+    if (row && row[3] !== null) {
+      const v = row[3];
+      meter = { on: true, name: EX[sel].tag, pct: v, left: `${Math.min(100, v / 40 * 100)}%`,
+        verdict: v <= 5 ? 'A little' : v >= 15 ? 'A lot' : 'In between', color: v <= 5 ? '#4b5d49' : v >= 15 ? '#9a4a3a' : '#4b5d49' };
+    }
+    const high = [];
+    if (pct('sat', pr.sat + pr.trans) >= 15) high.push('Sat fat');
+    if (pct('sugars', pr.sugars) >= 15) high.push('Sugars');
+    if (pct('sodium', pr.sodium) >= 15) high.push('Sodium');
+    const ex = { ...EX[sel] };
+    if (sel === 'serving' && mult !== 1) ex.body = `You’re eating ${mult} servings, so every number on the label has been multiplied by ${mult}.`;
+    const sv = selStyle('serving'), cs = selStyle('calories'), ds = selStyle('dv');
+    return {
+      rows, ex, meter,
+      cal: Math.round(pr.cal * mult),
+      servingLabel: pr.serving,
+      servingEdge: sv.edge, servingBg: sv.bg, calEdge: cs.edge, calBg: cs.bg, dvEdge: ds.edge, dvBg: ds.bg,
+      pickServing: () => this.setState({ sel: 'serving' }), pickCalories: () => this.setState({ sel: 'calories' }), pickDv: () => this.setState({ sel: 'dv' }),
+      hasHigh: high.length > 0, highList: high.join(' · '),
+      plural: mult === 1 || mult === 0.5 ? '' : 's',
+      productChips: P.map((x, k) => { const on = k === p; return { name: x.name, pressed: String(on), bg: on ? '#243341' : '#fff', fg: on ? '#ffffff' : '#243341', edge: on ? '#243341' : '#dfe4de', pick: () => this.setState({ p: k }) }; }),
+      servingChips: [[0.5, '½'], [1, '1'], [1.5, '1½'], [2, '2']].map(([v, label]) => { const on = v === mult; return { label, pressed: String(on), bg: on ? '#243341' : '#fff', fg: on ? '#ffffff' : '#243341', edge: on ? '#243341' : '#dfe4de', pick: () => this.setState({ mult: v, sel: 'serving' }) }; }),
+      toggleFs: () => { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} }
+    };
+  }
+}
+</script>
+<script src="../fit-headings.js" defer></script><script src="../reveal.js" defer></script>
+<script>/* lessons draw after load, so refit headings whenever their words change */
+addEventListener('load',()=>{let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>dispatchEvent(new Event('resize')),40)}).observe(document.body,{childList:true,subtree:true,characterData:true})});</script>
+</body>
+</html>

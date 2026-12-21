@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hōlus. Teaching hub</title>
+<meta name="claude:search" content="A library of 25 interactive nutrition lessons to walk through with a client, sorted by theme. Most follow food through an illustrated body on a dark or light stage, step by step; others look inside a cell, read a nutrition label or build a balanced plate.">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@300;400;600;700;800&amp;display=swap">
+<style>
+body{margin:0;background:#ffffff;color:#16191c;font:400 16px/1.55 Inter,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+a{color:#4b5d49}a:hover{color:#16191c}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #c7d2c4;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height:100vh;background:#ffffff">
+  <header style="position:sticky;top:0;z-index:20;background:#fff;min-height:72px;padding:14px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #dfe4de">
+    <div style="font:300 28px/1 Manrope,sans-serif;letter-spacing:-.05em;color:#243341">hōlus.<span style="display:block;margin-top:6px;color:#4b5d49;font:700 9px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase">Teaching hub</span></div>
+  </header>
+
+  <section style="background:#f7f8f6;border-bottom:1px solid #dfe4de">
+    <div style="max-width:1240px;margin:0 auto;padding:clamp(26px,4vw,44px) clamp(16px,3vw,36px) clamp(22px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr);gap:22px">
+      <div>
+        <p style="margin:0 0 10px;color:#4b5d49;font:800 11px/1 Manrope,sans-serif;letter-spacing:.16em;text-transform:uppercase">For client sessions</p>
+        <h1 style="margin:0 0 12px;white-space:nowrap;font:800 min(7vw,60px)/1.05 Manrope,sans-serif;letter-spacing:-.04em;color:#16191c">See what happens inside.</h1>
+        <p style="max-width:52ch;margin:0;color:#596166;font-size:clamp(16px,1.8vw,19px);text-wrap:pretty">Visuals to walk through, step by step.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start">
+        <sc-for list="{{ filters }}" as="ft" hint-placeholder-count="6">
+          <button type="button" onClick="{{ ft.pick }}" aria-pressed="{{ ft.pressed }}" style="display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 15px;border:1px solid {{ ft.edge }};border-radius:999px;background:{{ ft.bg }};color:{{ ft.fg }};font:700 13px Manrope,sans-serif;transition:background .2s,color .2s">
+            <i style="width:9px;height:9px;border-radius:50%;background:{{ ft.dot }}"></i>{{ ft.name }}<span style="opacity:.6;font-weight:600">{{ ft.count }}</span>
+          </button>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <main style="max-width:1240px;margin:0 auto;padding:clamp(24px,4vw,44px) clamp(16px,3vw,36px) 64px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px">
+      <sc-for list="{{ lessons }}" as="l" hint-placeholder-count="9">
+        <a href="{{ l.href }}" onClick="{{ l.pick }}" style="position:relative;display:flex;flex-direction:column;gap:10px;min-height:200px;padding:22px 22px 20px;background:#fff;border:1px solid #dfe4de;border-radius:18px;color:#16191c;text-decoration:none;overflow:hidden;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease" style-hover="border-color:#c7d2c4;transform:translateY(-2px);box-shadow:0 14px 30px rgba(22,25,28,.07)">
+          <i style="position:absolute;left:0;right:0;top:0;height:4px;background:{{ l.c.base }}"></i>
+          <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:{{ l.c.light }};color:{{ l.c.deep }};font:700 11px/1 Manrope,sans-serif;letter-spacing:.04em"><i style="width:8px;height:8px;border-radius:50%;background:{{ l.c.base }}"></i>{{ l.theme }}</span>
+          <h2 style="margin:4px 0 0;font:800 21px/1.15 Manrope,sans-serif;letter-spacing:-.025em;color:#16191c;text-wrap:balance">{{ l.title }}</h2>
+          <p style="margin:0;color:#596166;font-size:14px;line-height:1.5;text-wrap:pretty">{{ l.blurb }}</p>
+          <span style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:#4b5d49;font:700 13px Manrope,sans-serif"><span>{{ l.kind }}</span><span style="display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#243341;color:#fff;font-size:14px">→</span></span>
+        </a>
+      </sc-for>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const THEMES = {
+  'Digestion': { base: '#b4877b', light: '#f3e9e5', deep: '#74493e' },
+  'Energy': { base: '#c7b07a', light: '#f4efe2', deep: '#6e5c2e' },
+  'Vitamins + minerals': { base: '#9c8aa2', light: '#efeaf1', deep: '#5c4a63' },
+  'Body systems': { base: '#8aa3b0', light: '#e8eef1', deep: '#3f5a68' },
+  'Everyday eating': { base: '#71836d', light: '#eef2ed', deep: '#4b5d49' }
+};
+const ORDER = Object.keys(THEMES);
+const KIND = { 'Cell Explorer': 'Inside a cell', 'Plate Builder': 'Build together', 'Label Reader': 'Tap the label' };
+class Component extends DCLogic {
+  state = { catalog: [], filter: 'All' };
+  componentDidMount() {
+    import(new URL('lessons/catalog.js', document.baseURI).href).then(m => this.setState({ catalog: m.default }));
+  }
+  renderVals() {
+    const ready = this.state.catalog.filter(l => l.status === 'ready')
+      .sort((a, b) => ORDER.indexOf(a.theme) - ORDER.indexOf(b.theme));
+    const f = this.state.filter;
+    const chip = (name, dot, count) => {
+      const on = name === f;
+      return { name, dot, count, pressed: String(on), bg: on ? '#243341' : '#fff', fg: on ? '#fff' : '#16191c', edge: on ? '#243341' : '#dfe4de', pick: () => this.setState({ filter: name }) };
+    };
+    return {
+      filters: [chip('All', '#c7d2c4', ready.length), ...ORDER.map(t => chip(t, THEMES[t].base, ready.filter(l => l.theme === t).length)).filter(x => x.count)],
+      lessons: ready.filter(l => f === 'All' || l.theme === f).map(l => ({ ...l,
+        c: THEMES[l.theme] || THEMES['Everyday eating'],
+        kind: KIND[l.page] || 'Body journey',
+        href: `${encodeURIComponent(l.page || 'Body Explorer')}.dc.html?l=${l.id}#${l.id}`,
+        pick: () => { try { window.name = 'holus-l:' + l.id; } catch (e) {} } }))
+    };
+  }
+}
+</script>
+<script src="../fit-headings.js" defer></script><script src="../reveal.js" defer></script>
+<script>/* lessons draw after load, so refit headings whenever their words change */
+addEventListener('load',()=>{let t;new MutationObserver(()=>{clearTimeout(t);t=setTimeout(()=>dispatchEvent(new Event('resize')),40)}).observe(document.body,{childList:true,subtree:true,characterData:true})});</script>
+</body>
+</html>
