@@ -982,3 +982,14 @@ main section:has(+ .next-step), body > section:has(+ .next-step) { padding-botto
 @media (max-width: 960px) { .learn-cards { grid-template-columns: minmax(0, 1fr); } }
 @media (prefers-reduced-motion: reduce) { .learn-card { transition: none; } .learn-card:hover { transform: none; } }
 
+
+/* Digest: one label style per section, with a coloured dot */
+.eyebrow.tag { display: inline-flex; align-items: center; gap: .5rem; }
+.eyebrow.tag::before { content: ""; width: .55rem; height: .55rem; border-radius: 50%; background: var(--dot, #71836d); }
+.learn-head h2 { margin: .7rem 0 .6rem !important; }
+.nutri-src summary, .rb-research summary { cursor: pointer; font: 700 .85rem Manrope, sans-serif; color: var(--sage-deep, #4b5d49); list-style: none; display: inline-flex; align-items: center; gap: .4rem; }
+.nutri-src summary::-webkit-details-marker, .rb-research summary::-webkit-details-marker { display: none; }
+.nutri-src summary::after, .rb-research summary::after { content: "+"; font-weight: 800; }
+.nutri-src[open] summary::after, .rb-research[open] summary::after { content: "–"; }
+.nutri-src ul { margin-top: .6rem; }
+.rb-research .rb-why { margin: .6rem 0 0; }

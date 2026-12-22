@@ -88,11 +88,10 @@ SECTION = '''<section class="rb section-pad" aria-labelledby="rb-title"><style>
 @media(max-width:600px){.rbw svg{max-width:none;width:calc(100% + 1rem);margin:0 -.5rem}}
 @media(prefers-reduced-motion:reduce){.rbw .fill,.rbw .food image{transition:none}}
 </style><div class="section-shell">
-<header class="nutri-head"><p class="eyebrow">Try it</p><h2 id="rb-title" style="margin:.7rem 0 .6rem;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1;letter-spacing:-.05em">Eating a rainbow.</h2><p>Tap the foods you’ve had this week.</p></header>
+<header class="nutri-head"><p class="eyebrow tag" style="--dot:#c7b07a">Tool</p><h2 id="rb-title" style="margin:.7rem 0 .6rem;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1;letter-spacing:-.05em">Eat the rainbow.</h2><p>Tap the foods you ate this week.</p></header>
 <div class="rbw"><div><svg viewBox="0 0 400 240" role="group" aria-label="Foods on a rainbow, by colour"></svg></div>
 <div><div class="rb-card" aria-live="polite" data-rb-card><p class="rb-hint">Tap a food on the rainbow to see what its colour brings and what it’s linked with.</p></div><button type="button" class="rb-reset" data-rb-reset hidden>Start over</button></div></div>
-<p class="rb-why">Phytochemicals are compounds plants make for colour, flavour and protection. Each colour brings different ones, so a mix of colours gives you more of them.</p>
-<details class="rb-research"><summary>The research behind this</summary><ul>__RESEARCH__</ul></details>
+<details class="rb-research"><summary>Why colour matters</summary><p class="rb-why">Phytochemicals are compounds plants make for colour, flavour and protection. Each colour brings different ones, so a mix of colours gives you more of them.</p><ul>__RESEARCH__</ul></details>
 </div><script>(function(){
 var root=document.querySelector('.rb');if(!root)return;var IMG='../assets/illustrations/',B=__BANDS__;
 var NS='http://www.w3.org/2000/svg',CX=200,CY=210,R=[185,157,129,101,73],W=22,GREY='#ecebe7';
