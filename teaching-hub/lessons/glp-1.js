@@ -37,7 +37,7 @@ export default {
       title: 'It helps the pancreas handle blood sugar.',
       body: 'GLP-1 tells the pancreas to release more insulin, but only when blood sugar is rising. It also lowers glucagon, the hormone that raises blood sugar.',
       analogy: 'Because it works only when sugar is up, it’s like a helper that steps in when needed.',
-      variants: { med: { analogy: 'This blood-sugar effect is one reason these medications were first developed.' } },
+      
       lensCaption: 'GLP-1 (teal) prompting insulin (gold) as glucose (blue) rises', scene: 'blood',
       path: [[240, 454], [256, 392], [270, 370], [282, 356]],
       lens: pad([gluc(16, 44), gluc(32, 56), gluc(48, 44), g(64, 56), g(80, 44), ins(28, 70), ins(60, 32)]) },
@@ -74,7 +74,7 @@ export default {
   ],
   sources: [
     { label: 'Frontiers in Endocrinology (2021): GLP-1 secretion from intestinal L-cells', url: 'https://www.frontiersin.org/journals/endocrinology/articles/10.3389/fendo.2021.694284/full' },
-    { label: 'Joint advisory (2025): Nutritional priorities to support GLP-1 therapy', url: 'https://obesity.org/nutritional-priorities-to-support-glp-1-therapy-for-obesity' }
+    { label: 'Joint advisory (2025): Nutrition priorities with GLP-1 medications', url: 'https://obesity.org/nutritional-priorities-to-support-glp-1-therapy-for-obesity' }
   ],
   scope: 'A simplified picture for conversation, not medical advice. Some medications also act on a second gut hormone (GIP). Dosing and side-effect questions belong with the prescribing doctor or pharmacist.'
 };

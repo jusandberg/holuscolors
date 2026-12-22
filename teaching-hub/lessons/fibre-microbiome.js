@@ -9,13 +9,12 @@ const piece = (x, y, w, h, bg) => ({ x, y, w, h, r: '42% 58% 50% 46%', bg, borde
 
 export default {
   id: 'fibre-microbiome',
-  title: 'What happens to fibre when you eat {food}',
+  title: 'Soluble and insoluble fibre',
   token: T,
+  pickLabel: 'Pick a kind',
   foods: [
-    { id: 'oats', name: 'Oats', food: 'oats', bite: 'a bowl of oats', note: 'Oats are rich in soluble fibre, the kind that turns into a gel.', colors: ['#d8c39a', '#b89f6e'] },
-    { id: 'beans', name: 'Beans', food: 'beans', bite: 'a bowl of beans', note: 'Beans and lentils have both soluble and insoluble fibre.', colors: ['#9a5d50', '#c86d56'] },
-    { id: 'apple', name: 'Apple', food: 'an apple', bite: 'an apple', note: 'Apples have soluble fibre in the flesh and insoluble fibre in the skin.', colors: ['#c86d56', '#8fa65a'] },
-    { id: 'bread', name: 'Whole-wheat bread', food: 'whole-wheat bread', bite: 'whole-wheat bread', note: 'Whole wheat is rich in insoluble fibre, the kind that adds bulk.', colors: ['#a8763e', '#e6cfa8'] }
+    { id: 'oats', name: 'Soluble fibre', food: 'oats', bite: 'a bowl of oats', note: 'Soluble fibre mixes with water and turns into a soft gel. Oats, beans, apples and chia are good sources.', colors: ['#d8c39a', '#b89f6e'] },
+    { id: 'bread', name: 'Insoluble fibre', food: 'whole-wheat bread', bite: 'whole-wheat bread', note: 'Insoluble fibre stays as it is and adds bulk. Whole wheat, bran, nuts and vegetable skins are good sources.', colors: ['#a8763e', '#e6cfa8'] }
   ],
   stops: [
     { short: 'The meal', place: 'Mouth', organs: ['mouth'], label: [322, 126, 'start'], form: 'strand',
@@ -34,7 +33,7 @@ export default {
       lens: pad([gel(40, 44, 80), strand(40, 44, 40), gel(72, 70, 50), strand(72, 70, 26, '#8fa48a'), strand(24, 76, 40)]) },
     { short: 'Small intestine', place: 'Small intestine', organs: ['intestine', 'liver'], label: [322, 420, 'start'], view: 'gut', form: 'strand',
       title: 'Fibre slows things down on the way.',
-      body: 'Fibre isn’t absorbed, so it passes through the small intestine. The gel slows how fast sugar reaches the blood. It also traps some bile, so the liver uses cholesterol to make more, which can help lower LDL cholesterol.',
+      body: 'Fibre isn’t absorbed, so it passes through the small intestine. The gel slows how fast sugar reaches the blood.',
       variants: { bread: { body: 'Fibre isn’t absorbed, so it passes through the small intestine. Insoluble fibre keeps food moving along and adds bulk.' } },
       lensCaption: 'Gel trapping bile (gold) as it passes', scene: 'villi',
       path: [[250, 392], [284, 402], [272, 415], [240, 417], [219, 430], [232, 439], [254, 437], [282, 440], [280, 456], [240, 454], [222, 462], [232, 475], [262, 474]],
@@ -64,5 +63,5 @@ export default {
     { label: 'Unlock Food (Dietitians of Canada): Fibre', url: 'https://www.unlockfood.ca/en/Articles/Fibre/Food-Sources-of-Fibre.aspx' },
     { label: 'Harvard T.H. Chan School of Public Health: Fiber', url: 'https://nutritionsource.hsph.harvard.edu/carbohydrates/fiber/' }
   ],
-  scope: 'A simplified picture for conversation. Fibre needs and tolerance vary; people with some gut conditions may need individual advice.'
+  scope: 'A simplified picture for conversation. Fibre needs and comfort vary from person to person.'
 };

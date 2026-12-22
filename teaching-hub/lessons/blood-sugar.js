@@ -89,8 +89,8 @@ export default {
       lens: pad([bead(20, 50, 14), bead(40, 50, 14), bead(60, 50, 14), bead(80, 50, 14)]) }
   ],
   sources: [
-    { label: 'Diabetes Canada: Glycemic index', url: 'https://www.diabetes.ca/nutrition---fitness/the-glycemic-index' },
+    { label: 'Glycemic index explained (Diabetes Canada)', url: 'https://www.diabetes.ca/nutrition---fitness/the-glycemic-index' },
     { label: 'NCBI Bookshelf: Physiology, Insulin', url: 'https://www.ncbi.nlm.nih.gov/books/NBK535395/' }
   ],
-  scope: 'A simplified picture for a typical adult without diabetes, for conversation. Timing and size of the rise vary from person to person and meal to meal.'
+  scope: 'A simplified picture for a typical adult, for conversation. Timing and size of the rise vary from person to person and meal to meal.'
 };

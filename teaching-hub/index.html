@@ -8,6 +8,7 @@
 <title>hōlus. Teaching hub</title>
 <meta name="claude:search" content="A library of 25 interactive nutrition lessons to walk through with a client, sorted by theme. Most follow food through an illustrated body on a dark or light stage, step by step; others look inside a cell, read a nutrition label or build a balanced plate.">
 <script src="./support.js"></script>
+<script src="./hub-home.js"></script>
 </head>
 <body>
 <x-dc>
@@ -20,11 +21,13 @@ body{margin:0;background:#ffffff;color:#16191c;font:400 16px/1.55 Inter,"Segoe U
 a{color:#4b5d49}a:hover{color:#16191c}
 button{font:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #c7d2c4;outline-offset:2px}
+html:not(.in-hub) [data-hub-home]{display:none!important}
 </style>
 </helmet>
 <div style="min-height:100vh;background:#ffffff">
   <header style="position:sticky;top:0;z-index:20;background:#fff;min-height:72px;padding:14px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #dfe4de">
     <div style="font:300 28px/1 Manrope,sans-serif;letter-spacing:-.05em;color:#243341">hōlus.<span style="display:block;margin-top:6px;color:#4b5d49;font:700 9px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase">Teaching hub</span></div>
+    <a href="#home" data-hub-home style="display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:0 16px;height:44px;font:700 15px Manrope,sans-serif;text-decoration:none;white-space:nowrap;background:#243341;color:#fff" style-hover="background:#16191c;color:#fff"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19Z" fill="currentColor"></path></svg>Home</a>
   </header>
 
   <section style="background:#f7f8f6;border-bottom:1px solid #dfe4de">
