@@ -993,3 +993,10 @@ main section:has(+ .next-step), body > section:has(+ .next-step) { padding-botto
 .nutri-src[open] summary::after, .rb-research[open] summary::after { content: "–"; }
 .nutri-src ul { margin-top: .6rem; }
 .rb-research .rb-why { margin: .6rem 0 0; }
+
+/* Self-paced learning band on Digest: full-width soft grey, white cards, drawings without boxes */
+.learn.section-pad { background: #f5f5f7; padding-block: clamp(2.5rem, 5vw, 3.5rem); }
+.learn-card { background: #fff; padding: .9rem 1.3rem .9rem .9rem; box-shadow: 0 20px 50px rgba(0,0,0,.05); }
+.learn-card:hover { background: #fff; box-shadow: 0 24px 56px rgba(0,0,0,.09); }
+.learn-art { background: none; width: 5.25rem; height: auto; }
+.learn-art img { width: 5.25rem; }
