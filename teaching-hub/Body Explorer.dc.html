@@ -130,6 +130,7 @@ html:not(.in-hub) [data-hub-home]{display:none!important}
           </div>
           <h1 style="margin:0;font:800 21px/1.15 Manrope,sans-serif;letter-spacing:-.02em;color:#16191c;text-wrap:balance">{{ s.title }}</h1>
           <p style="margin:0;color:#596166;font-size:14.5px;line-height:1.5;text-wrap:pretty">{{ s.body }}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px 14px" aria-label="Colour key"><sc-for list="{{ s.lensKey }}" as="k" hint-placeholder-count="0"><span style="display:inline-flex;align-items:center;gap:6px;font:600 13px Inter,sans-serif;color:#3a3f44"><i style="width:10px;height:10px;border-radius:50%;flex:none;background:{{ k.dot }};border:{{ k.ring }};box-sizing:border-box"></i>{{ k.name }}</span></sc-for></div>
           <sc-if value="{{ s.analogy }}" hint-placeholder-val="{{ false }}">
             <p style="margin:0;padding:8px 12px;border-radius:12px;background:#eef2ed;color:#3f4f3d;font-size:13.5px;font-style:italic">{{ s.analogy }}</p>
           </sc-if>
@@ -173,8 +174,8 @@ html:not(.in-hub) [data-hub-home]{display:none!important}
             </div>
           </sc-for>
         </div>
-        <div style="flex:1;min-width:140px">
-          
+        <div style="flex:1;min-width:120px;display:flex;flex-direction:column;gap:8px" aria-label="Colour key">
+          <sc-for list="{{ s.lensKey }}" as="k" hint-placeholder-count="2"><span style="display:inline-flex;align-items:center;gap:8px;font:600 14px Inter,sans-serif;color:#3a3f44"><i style="width:11px;height:11px;border-radius:50%;flex:none;background:{{ k.dot }};border:{{ k.ring }};box-sizing:border-box"></i>{{ k.name }}</span></sc-for>
         </div>
       </div>
 
@@ -269,6 +270,21 @@ const tidy = (L) => {
   const T = { ...L, stops: (stops.length ? stops : L.stops).map(clean) };
   if (!keepPick && T.foods && T.foods.length) { T.foods = [T.foods[0]]; T.oneFood = true; T.title = (T.title || '').replace(/\s*when you (eat|drink|have) \{food\}/, ''); }
   return T;
+};
+// Small colour key for the close-up, built from the step's caption, e.g. "GLP-1 (teal) prompting insulin (gold)"
+const KEYCOL = { gold: '#d3a84b', green: '#7d9378', blue: '#6f91a2', 'light blue': '#a9c3cf', teal: '#5f9e98', pink: '#d79aa8', red: '#b9584d', purple: '#9c8aa2', coral: '#d9826b', brown: '#8a6a4a', grey: '#9aa0a4', white: '#ffffff', dark: '#3a4048' };
+const KEYSTOP = new Set(['more','less','fewer','the','a','an','as','with','by','being','making','prompting','filling','spots','trapping','released;','into','of','and','to','out','sending']);
+const lensKey = (cap) => {
+  const out = [], re = /([^()]*?)\(([a-z ]+?)(?: squares| rings)?\)/gi; let m;
+  while ((m = re.exec(cap || ''))) {
+    const col = m[2].toLowerCase(); if (!KEYCOL[col]) continue;
+    let w = m[1].trim().split(/\s+/).slice(-2);
+    while (w.length > 1 && KEYSTOP.has(w[0].toLowerCase())) w.shift();
+    if (w.length && KEYSTOP.has(w[0].toLowerCase())) continue;
+    const name = w.join(' '); if (!name) continue;
+    out.push({ name: name.charAt(0).toUpperCase() + name.slice(1), dot: KEYCOL[col], ring: col === 'white' ? '1px solid #cdd6cb' : '0' });
+  }
+  return out;
 };
 const EMPTY = { title: '', stops: [{ short: '', place: '', organs: [], label: [0, 0, 'start'], title: '', body: '', lensCaption: '', scene: 'none', path: [[250, 122]], lens: [] }], sources: [], scope: '' };
 const FORMS = ['drop', 'drop', 'small', 'small', 'small', 'bundle', 'bundle', 'bundle'];
@@ -395,7 +411,7 @@ class Component extends DCLogic {
     const L = { ...L0, title: fill(L0.title) };
     const s0 = L0.stops[i] || L0.stops[0];
     const v = (fd && s0.variants && s0.variants[fd.id]) || {};
-    const s = { ...s0, title: fill(v.title || s0.title), body: fill(v.body || s0.body), analogy: fill(v.analogy !== undefined ? v.analogy : s0.analogy) };
+    const s = { ...s0, title: fill(v.title || s0.title), body: fill(v.body || s0.body), analogy: fill(v.analogy !== undefined ? v.analogy : s0.analogy), lensKey: lensKey(fill(v.lensCaption || s0.lensCaption)) };
     const cv = L0.curve, pf = foods[this.state.prevFood];
     const cx = t => 22 + t / 180 * 290, cy = g => 112 - (g - (cv ? cv.min : 0)) / ((cv ? cv.max : 1) - (cv ? cv.min : 0)) * 100;
     const smooth = pts => { const p = pts.map(([t, g]) => [cx(t), cy(g)]); let d = `M${p[0][0]} ${p[0][1]}`; for (let j = 0; j < p.length - 1; j++) { const a = p[j - 1] || p[j], b = p[j], c = p[j + 1], e = p[j + 2] || c; d += ` C${b[0] + (c[0] - a[0]) / 6} ${b[1] + (c[1] - a[1]) / 6} ${c[0] - (e[0] - b[0]) / 6} ${c[1] - (e[1] - b[1]) / 6} ${c[0]} ${c[1]}`; } return d; };
