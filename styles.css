@@ -1015,3 +1015,14 @@ main section:has(+ .next-step), body > section:has(+ .next-step) { padding-botto
   .learn-cards li:first-child .learn-card { border-top: 0; padding-top: 0; }
   .learn-art, .learn-art img { width: 5rem; }
 }
+
+/* Lessons play inside the Learning section */
+.learn-card.is-on strong { text-decoration: underline; text-underline-offset: .2rem; }
+.learn-player { margin-top: 1.75rem; background: #fff; border-radius: 1.75rem; box-shadow: 0 20px 50px rgba(0,0,0,.06); overflow: hidden; scroll-margin-top: 5rem; }
+.learn-player-bar { display: flex; align-items: center; gap: 1rem; padding: .75rem 1rem .75rem 1.4rem; border-bottom: 1px solid #e8e8ed; }
+.learn-player-bar b { flex: 1; font: 800 1rem Manrope, sans-serif; letter-spacing: -.02em; }
+.learn-player-bar a { font: 700 .85rem Manrope, sans-serif; color: #4b5d49; }
+.learn-player-bar button { border: 0; background: #f5f5f7; border-radius: 999px; min-height: 2.5rem; padding: 0 1rem; font: 700 .85rem Manrope, sans-serif; color: #16191c; cursor: pointer; }
+.learn-player-bar button:focus-visible, .learn-player-bar a:focus-visible { outline: 3px solid #71836d; outline-offset: 2px; }
+.learn-player iframe { display: block; width: 100%; height: min(760px, 82vh); border: 0; }
+@media (max-width: 700px) { .learn-player { margin-inline: -.25rem; border-radius: 1.25rem; } .learn-player-bar a { display: none; } .learn-player iframe { height: 80vh; } }
