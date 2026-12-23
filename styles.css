@@ -1026,3 +1026,7 @@ main section:has(+ .next-step), body > section:has(+ .next-step) { padding-botto
 .learn-player-bar button:focus-visible, .learn-player-bar a:focus-visible { outline: 3px solid #71836d; outline-offset: 2px; }
 .learn-player iframe { display: block; width: 100%; height: min(760px, 82vh); border: 0; }
 @media (max-width: 700px) { .learn-player { margin-inline: -.25rem; border-radius: 1.25rem; } .learn-player-bar a { display: none; } .learn-player iframe { height: 80vh; } }
+
+/* Section labels without the coloured dots */
+.eyebrow.tag::before { display: none; }
+.eyebrow.tag { gap: 0; }
