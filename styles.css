@@ -1030,3 +1030,12 @@ main section:has(+ .next-step), body > section:has(+ .next-step) { padding-botto
 /* Section labels without the coloured dots */
 .eyebrow.tag::before { display: none; }
 .eyebrow.tag { gap: 0; }
+
+/* Digest: every section heading the same size */
+#nutri-title, #learn-title, #rb-title, #ss-title, #wdt-title { font-size: clamp(2.1rem, 5vw, 3.2rem) !important; line-height: 1 !important; letter-spacing: -.05em !important; margin: .7rem 0 0 !important; }
+.learn-player-bar button { width: 2.5rem; padding: 0; font-size: 1rem; }
+.learn-player iframe { height: min(830px, 88vh); }
+@media (max-width: 700px) { .learn-player iframe { height: 88vh; } }
+#nutri-title + .nutri-tabs { margin-top: 1.4rem; }
+.learn-player iframe { height: min(820px, 92vh); }
+@media (max-width: 700px) { .learn-player iframe { height: 90vh; } }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>if (window.self !== window.top) document.documentElement.classList.add("in-frame")</script>
-<style>.in-frame a[href*="digest/index.html"]{display:none!important}</style>
+<style>.in-frame a[href*="digest/index.html"]{display:none!important}.in-frame [data-bx-head]{display:none!important}</style>
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="../favicon.svg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -40,7 +40,7 @@ html:not(.in-hub) [data-hub-home]{display:none!important}
 </style>
 </helmet>
 <div style="min-height:100vh;display:flex;flex-direction:column;background:#ffffff;max-width:{{ rootMax }};margin:0 auto;box-shadow:{{ rootShadow }}">
-  <header style="position:sticky;top:0;z-index:20;background:#fff;padding:{{ headPad }};display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:{{ headWrap }};border-bottom:1px solid #dfe4de">
+  <header data-bx-head style="position:sticky;top:0;z-index:20;background:#fff;padding:{{ headPad }};display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:{{ headWrap }};border-bottom:1px solid #dfe4de">
     <div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;min-width:0">
       <div style="font:400 26px/1 Manrope,sans-serif;letter-spacing:-.04em">hōlus.</div>
       <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}"><div style="font:600 16px/1.3 Manrope,sans-serif;color:#4b5d49">{{ L.title }}</div></sc-if>
@@ -175,7 +175,6 @@ html:not(.in-hub) [data-hub-home]{display:none!important}
         </div>
         <div style="flex:1;min-width:140px">
           
-          <p style="margin:0;color:#596166;font-size:15px;text-wrap:pretty">{{ s.lensCaption }}</p>
         </div>
       </div>
 

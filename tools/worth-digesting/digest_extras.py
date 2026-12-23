@@ -66,7 +66,7 @@ myths='<section class="dx section-pad" aria-labelledby="mf-title"><div class="se
 for q,a,src,u in MYTHS:
     myths+=f'<button type="button" class="mf" aria-pressed="false"><span class="mf-in"><span class="mf-f"><span class="mf-q">“{e(q.strip("“”"))}”</span><span class="mf-t">Myth or fact? Tap</span></span><span class="mf-b"><span><b>Mostly myth.</b><p>{e(a)}</p></span><a href="{u}" target="_blank" rel="noopener">Source: {e(src)} ↗</a></span></span></button>'
 myths+='</div></div></section>'
-ss='<section class="dx section-pad" aria-labelledby="ss-title"><div class="section-shell"><header class="nutri-head"><p class="eyebrow tag" style="--dot:#b4877b">Seasonal</p><h2 id="ss-title" style="margin:.7rem 0 .6rem;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1;letter-spacing:-.05em">In season in Ontario.</h2><p>Local produce, with one simple idea each.</p></header><div class="ss-tabs" role="group" aria-label="Month">'
+ss='<section class="dx section-pad" aria-labelledby="ss-title"><div class="section-shell"><header class="nutri-head"><p class="eyebrow tag" style="--dot:#b4877b">Seasonal</p><h2 id="ss-title" style="margin:.7rem 0 .6rem;font-size:clamp(2.1rem,5vw,3.2rem);line-height:1;letter-spacing:-.05em">In season in Ontario.</h2></header><div class="ss-tabs" role="group" aria-label="Month">'
 ss+=''.join(f'<button type="button" data-m="{m}" aria-pressed="false">{MN[m][:3]}</button>' for m in SEASON)+'</div>'
 for m,items in SEASON.items():
     ss+=f'<div class="ss-grid" data-m="{m}" hidden>'+''.join(f'<div class="ss-item"><img src="../assets/illustrations/{i}.svg" alt="" width="240" height="200"><strong>{e(n)}</strong><span>{e(t)}</span></div>' for n,i,t in items)+'</div>'
