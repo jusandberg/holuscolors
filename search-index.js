@@ -560,6 +560,14 @@
       keywords: ['doctor referral', 'physician referral', 'diagnosis', 'book directly']
     },
     {
+      id: 'faq-dietitian-difference',
+      type: 'FAQ',
+      title: 'What’s the difference between a Registered Dietitian and a Nutrition Counsellor?',
+      summary: 'Registered Dietitians are regulated in Ontario and provide nutrition care for medical conditions; a Nutrition Counsellor focuses on education, coaching and habit change.',
+      url: '/faq/#dietitian-difference',
+      keywords: ['dietitian', 'registered dietitian', 'rd', 'nutritionist', 'difference', 'rncp', 'regulated']
+    },
+    {
       id: 'faq-follow-ups',
       type: 'FAQ',
       title: 'What are follow-up appointments for?',
