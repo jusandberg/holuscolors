@@ -1119,3 +1119,19 @@ main section:has(+ .next-step), body > section:has(+ .next-step) { padding-botto
 .sp-how ~ .learn-strip{margin-top:clamp(1rem,2vw,1.5rem)}
 @media(min-width:1001px){#learn .learn-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:1000px) and (min-width:701px){#learn .learn-cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.4rem}#learn .learn-cards li:nth-child(3) .learn-card{border-left:0;padding-left:0}}
+/* Hōlus Digest sign-up */
+.digest-join{padding-block:clamp(1.5rem,3vw,2.5rem)}
+.dj-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1.25rem 2.5rem;align-items:center;background:#eef2ed;border-radius:24px;padding:clamp(1.4rem,3vw,2.2rem)}
+.dj-copy h2{margin:.5rem 0 .4rem;font:800 clamp(1.6rem,3.2vw,2.3rem)/1.05 Manrope,sans-serif;letter-spacing:-.045em;white-space:nowrap}
+.dj-copy p:not(.eyebrow){margin:0;color:#4b5d49}
+.dj-row{display:flex;gap:.6rem;flex-wrap:wrap}
+.dj-row input{flex:1 1 9rem;min-width:0;height:3rem;padding:0 1rem;border:0;border-radius:999px;background:#fff;font:inherit;color:#16191c}
+.dj-row input:focus-visible{outline:3px solid #71836d;outline-offset:2px}
+.dj-row .button{height:3rem;flex:0 0 auto}
+.dj-consent{display:flex;gap:.55rem;align-items:flex-start;margin-top:.8rem;font-size:.86rem;color:#4b5d49;line-height:1.4}
+.dj-consent input{margin-top:.15rem;accent-color:#4b5d49}
+.dj-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.dj-status{grid-column:1/-1;margin:0;color:#16191c;font-weight:600}
+.dj-status:empty{display:none}
+@media(max-width:820px){.dj-card{grid-template-columns:minmax(0,1fr)}.dj-row .button{flex:1 1 100%}}
+@media(max-width:520px){.dj-row input{flex-basis:100%}}
