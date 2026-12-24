@@ -1077,3 +1077,13 @@ main section:has(+ .next-step), body > section:has(+ .next-step) { padding-botto
 .sp-focus.section-pad,.sp-how.section-pad{padding-block:clamp(2.5rem,5vw,4rem)!important}
 .sp-how{padding-bottom:clamp(1.5rem,3vw,2.5rem)!important}
 .sp-how + .learn-strip + .next-step{padding-top:clamp(1.5rem,3vw,2.5rem)}
+
+/* Sticker links: clear "tap me" cue */
+.holus-who-link strong{text-decoration:none!important}
+.holus-who-sticker{position:relative}
+.holus-who-go{position:absolute;top:4%;right:2%;z-index:2;width:1.9rem;height:1.9rem;border-radius:50%;background:#16191c;display:grid;place-items:center;box-shadow:0 4px 10px rgba(22,25,28,.18);transition:transform .25s ease}
+.holus-who-go svg{width:.8rem;height:.8rem;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.holus-who-link:hover .holus-who-go,.holus-who-link:focus-visible .holus-who-go{transform:translateX(3px)}
+.holus-who-link:focus-visible{outline:3px solid #71836d;outline-offset:6px;border-radius:12px}
+.holus-who-hint{margin:.6rem 0 0;color:#6e6e73;font-size:1rem}
+@media(max-width:700px){.holus-who-go{width:1.5rem;height:1.5rem}.holus-who-go svg{width:.65rem;height:.65rem}}

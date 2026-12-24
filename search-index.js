@@ -11,6 +11,38 @@
 
   const records = [
     {
+      id: 'page-habits',
+      type: 'Page',
+      title: 'Healthy habits',
+      summary: 'Building eating habits that last: small steps, planning, regular meals and kind self-talk.',
+      url: '/habits/',
+      keywords: ['habits', 'routine', 'meal planning', 'behaviour change', 'consistency']
+    },
+    {
+      id: 'page-digestion',
+      type: 'Page',
+      title: 'Digestive comfort',
+      summary: 'Fibre, fluids, meal rhythm and eating pace for feeling good after you eat.',
+      url: '/digestion/',
+      keywords: ['digestion', 'gut', 'fibre', 'bloating', 'comfort', 'water']
+    },
+    {
+      id: 'page-performance',
+      type: 'Page',
+      title: 'Sport and fitness nutrition',
+      summary: 'Fuelling, hydration and recovery for training, sport and everyday fitness.',
+      url: '/performance/',
+      keywords: ['sport', 'fitness', 'athlete', 'running', 'training', 'recovery', 'protein', 'hydration']
+    },
+    {
+      id: 'page-everyday-nutrition',
+      type: 'Page',
+      title: 'Everyday nutrition',
+      summary: 'Balanced plates, label reading, grocery basics, lunches and family meals.',
+      url: '/everyday-nutrition/',
+      keywords: ['nutrition', 'balanced meals', 'labels', 'grocery', 'family meals', 'food guide']
+    },
+    {
       id: 'page-glp-1-support',
       type: 'Page',
       title: 'GLP-1 support',
