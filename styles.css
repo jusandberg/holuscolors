@@ -1117,3 +1117,5 @@ main section:has(+ .next-step), body > section:has(+ .next-step) { padding-botto
 .sp-how ~ .learn-strip .learn-strip-link:hover{background:#f5f5f7}
 @media(max-width:700px){.sp-how ~ .learn-strip .learn-strip-inner{padding:1.1rem 1.2rem!important}}
 .sp-how ~ .learn-strip{margin-top:clamp(1rem,2vw,1.5rem)}
+@media(min-width:1001px){#learn .learn-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px) and (min-width:701px){#learn .learn-cards{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.4rem}#learn .learn-cards li:nth-child(3) .learn-card{border-left:0;padding-left:0}}
