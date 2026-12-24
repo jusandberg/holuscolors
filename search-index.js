@@ -11,6 +11,22 @@
 
   const records = [
     {
+      id: 'page-glp-1-support',
+      type: 'Page',
+      title: 'GLP-1 support',
+      summary: 'Nutrition Counselling alongside GLP-1 medication: protein, fibre, fluids, smaller meals and habits that last.',
+      url: '/glp-1-support/',
+      keywords: ['glp-1', 'glp1', 'ozempic', 'wegovy', 'semaglutide', 'appetite', 'protein', 'medication support']
+    },
+    {
+      id: 'page-midlife',
+      type: 'Page',
+      title: 'Midlife nutrition',
+      summary: 'Nutrition Counselling for midlife: steady energy, protein, bone-friendly foods, sleep and busy weeks.',
+      url: '/midlife/',
+      keywords: ['midlife', 'menopause', 'perimenopause', 'women', '40s', '50s', 'energy', 'bones', 'calcium', 'vitamin d']
+    },
+    {
       id: 'page-home',
       type: 'Page',
       title: 'Hōlus Nutrition Counselling',
