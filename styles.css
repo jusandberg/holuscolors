@@ -1087,3 +1087,17 @@ main section:has(+ .next-step), body > section:has(+ .next-step) { padding-botto
 .holus-who-link:focus-visible{outline:3px solid #71836d;outline-offset:6px;border-radius:12px}
 .holus-who-hint{margin:.6rem 0 0;color:#6e6e73;font-size:1rem}
 @media(max-width:700px){.holus-who-go{width:1.5rem;height:1.5rem}.holus-who-go svg{width:.65rem;height:.65rem}}
+/* Topic pages: sticker layout for "What we work on" (option D) */
+.sp-focus{background:#fff!important;border-top:1px solid #e8e8ed;text-align:center}
+.sp-focus .eyebrow,.sp-focus h2{margin-left:auto;margin-right:auto}
+.sp-cards{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:2.4rem 2rem!important;margin-top:2.4rem!important}
+.sp-card{background:none!important;border-radius:0!important;padding:0!important;display:flex;flex-direction:column;align-items:center}
+.sp-card img{width:5.2rem!important;margin:0 0 .9rem!important;transition:transform .3s ease}
+.sp-card:nth-child(6n+1) img{transform:rotate(-4deg)}.sp-card:nth-child(6n+2) img{transform:rotate(3deg)}.sp-card:nth-child(6n+3) img{transform:rotate(-2deg)}
+.sp-card:nth-child(6n+4) img{transform:rotate(4deg)}.sp-card:nth-child(6n+5) img{transform:rotate(-3deg)}.sp-card:nth-child(6n+6) img{transform:rotate(2deg)}
+.sp-card:hover img{transform:rotate(0) translateY(-4px)}
+.sp-card p{max-width:17rem}
+.sp-focus .sp-source{text-align:center;margin-top:2rem!important}
+@media(max-width:900px){.sp-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:560px){.sp-cards{grid-template-columns:minmax(0,1fr)!important;gap:2rem!important}}
+@media(max-width:560px){.sp-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:1.8rem 1rem!important}.sp-card img{width:4.2rem!important}.sp-card h3{font-size:.98rem!important}.sp-card p{font-size:.86rem!important}}
