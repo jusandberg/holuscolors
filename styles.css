@@ -1135,3 +1135,25 @@ main section:has(+ .next-step), body > section:has(+ .next-step) { padding-botto
 .dj-status:empty{display:none}
 @media(max-width:820px){.dj-card{grid-template-columns:minmax(0,1fr)}.dj-row .button{flex:1 1 100%}}
 @media(max-width:520px){.dj-row input{flex-basis:100%}}
+
+/* Guides page */
+.gd-hero{padding-bottom:1rem}
+.gd-section{padding:clamp(1.5rem,3.5vw,2.75rem) 0}
+.gd-head{margin-bottom:1.25rem}.gd-head h2{margin:0 0 .35rem}.gd-head p{margin:0;color:var(--muted,#6e6e73)}
+.gd-free-list,.gd-prod-list{list-style:none;margin:0 0 1.25rem;padding:0;display:grid;gap:1rem}
+.gd-free-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gd-free{background:#f5f5f7;border-radius:24px;padding:1.1rem;display:grid;gap:.9rem}
+.gd-free img{width:100%;height:auto;border-radius:8px;box-shadow:0 10px 24px rgba(22,25,28,.10);background:#fff}
+.gd-free h3{margin:0 0 .2rem;font-size:1.05rem}.gd-free p{margin:0;color:var(--muted,#6e6e73);font-size:.94rem}
+.gd-prod-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gd-prod{background:#f5f5f7;border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.gd-prod img{width:100%;height:auto;display:block}
+.gd-body{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.gd-body h3{margin:0;font-size:1.3rem}.gd-body p{margin:0;color:var(--muted,#6e6e73)}
+.gd-meta{display:flex;align-items:center;gap:.5rem;font:700 .72rem/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.gd-dot{width:.55rem;height:.55rem;border-radius:50%;display:inline-block}
+.gd-buy{margin-top:auto;padding-top:.8rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.gd-price{font:800 1.3rem Manrope,sans-serif;letter-spacing:-.03em;color:#16191c}
+.gd-soon{opacity:.45;pointer-events:none}
+.gd-fine{font-size:.85rem;color:var(--muted,#6e6e73);margin:0}
+@media(max-width:760px){.gd-free-list{grid-template-columns:1fr}.gd-free{grid-template-columns:96px 1fr;align-items:center}.gd-prod-list{grid-template-columns:1fr}}
