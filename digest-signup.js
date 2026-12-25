@@ -3,6 +3,20 @@
 (function () {
   function init() {
     var url = String((window.CONTACT && window.CONTACT.appsScriptUrl) || '').trim();
+    var preview = /[?&]signup-preview\b/.test(location.search);
+    if (preview) {
+      document.querySelectorAll('[data-digest-join]').forEach(function (box) {
+        var form = box.querySelector('form'), status = box.querySelector('[data-dj-status]');
+        box.hidden = false;
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!form.reportValidity()) return;
+          form.hidden = true;
+          status.textContent = 'You’re in. Check your inbox for a welcome email. (Preview: nothing was sent.)';
+        });
+      });
+      return;
+    }
     if (!(window.CONTACT && window.CONTACT.digestSignup) || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url)) return;
     document.querySelectorAll('[data-digest-join]').forEach(function (box) {
       var form = box.querySelector('form'), status = box.querySelector('[data-dj-status]'), btn = form.querySelector('button');
