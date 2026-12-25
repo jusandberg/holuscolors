@@ -15,7 +15,7 @@
       type: 'Page',
       title: 'Guides',
       summary: 'Printable nutrition guides: three free guides with the Digest, a 12-week journal and a Canadian food label guide.',
-      url: '/guides/',
+      url: '/digest/#guides',
       keywords: ['guides', 'journal', 'food labels', 'nutrition facts', 'printable', 'shop', 'pdf']
     },
     {

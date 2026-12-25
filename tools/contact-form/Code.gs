@@ -117,12 +117,12 @@ function digestSignup_(p) {
   }
   var id = Utilities.getUuid();
   sh.appendRow([new Date(), name, email, 'Active',
-    'Agreed on the website to receive the monthly Hōlus Digest', clean_(p.where, 60), id]);
+    'Agreed on the website to receive the Hōlus Digest', clean_(p.where, 60), id]);
   MailApp.sendEmail({
     to: email, name: FROM_NAME, replyTo: SEND_TO,
     subject: 'Welcome to the Hōlus Digest',
     htmlBody: emailHtml_('Welcome' + (name ? ', ' + name : '') + '!',
-      '<p>Thanks for joining. Once a month you’ll get one short, useful read about food and your body, a myth cleared up, and what’s in season in Ontario.</p>' +
+      '<p>Thanks for joining. You’ll get the latest in nutrition, food and research in plain language, a myth cleared up, and what’s in season in Ontario.</p>' +
       '<p><strong>Your free guides:</strong></p><ul>' +
       '<li><a href="' + SITE_URL + '/assets/guides/build-your-plate.pdf">Build your plate</a></li>' +
       '<li><a href="' + SITE_URL + '/assets/guides/in-season-ontario.pdf">In season in Ontario</a></li>' +
