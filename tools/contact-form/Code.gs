@@ -92,6 +92,18 @@ function doGet(e) {
   return ContentService.createTextOutput('hōlus. contact form is running.');
 }
 
+// Sends Digest emails from hello@holus.ca once it is a verified "Send mail as" address in Gmail.
+// Until then (or if Gmail says no), it falls back to the normal sender with replies going to hello@holus.ca.
+function mail_(o) {
+  try {
+    if (GmailApp.getAliases().indexOf(SEND_TO) > -1) {
+      GmailApp.sendEmail(o.to, o.subject, 'This email is best viewed with images and formatting on.', { htmlBody: o.htmlBody, name: FROM_NAME, from: SEND_TO, replyTo: SEND_TO });
+      return;
+    }
+  } catch (err) { console.warn('Send as hello@ failed, using default sender: ' + err); }
+  MailApp.sendEmail(o);
+}
+
 // ---------- Hōlus Digest ----------
 
 function digestSheet_() {
@@ -118,7 +130,7 @@ function digestSignup_(p) {
   var id = Utilities.getUuid();
   sh.appendRow([new Date(), name, email, 'Active',
     'Agreed on the website to receive the Hōlus Digest', clean_(p.where, 60), id]);
-  MailApp.sendEmail({
+  mail_({
     to: email, name: FROM_NAME, replyTo: SEND_TO,
     subject: 'Welcome to the Hōlus Digest',
     htmlBody: emailHtml_('Welcome' + (name ? ', ' + name : '') + '.', welcomeInner_(), id)
@@ -158,14 +170,14 @@ function send_(testOnly) {
     return '<p>' + para.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>') + '</p>';
   }).join('');
   if (testOnly) {
-    MailApp.sendEmail({ to: SEND_TO, name: FROM_NAME, subject: '[Test] ' + subject, htmlBody: emailHtml_(subject, body, 'test') });
+    mail_({ to: SEND_TO, name: FROM_NAME, subject: '[Test] ' + subject, htmlBody: emailHtml_(subject, body, 'test') });
     return;
   }
   var rows = digestSheet_().getDataRange().getValues(), sent = 0;
   for (var i = 1; i < rows.length; i++) {
     if (rows[i][3] !== 'Active') continue;
     if (MailApp.getRemainingDailyQuota() < 1) throw new Error('Daily email limit reached after ' + sent + ' emails. Run sendDigest again tomorrow for the rest.');
-    MailApp.sendEmail({ to: rows[i][2], name: FROM_NAME, replyTo: SEND_TO, subject: subject, htmlBody: emailHtml_(subject, body, rows[i][6]) });
+    mail_({ to: rows[i][2], name: FROM_NAME, replyTo: SEND_TO, subject: subject, htmlBody: emailHtml_(subject, body, rows[i][6]) });
     sent++;
   }
   d.getRange('B1').setValue('Sent to ' + sent + ' on ' + new Date().toLocaleDateString('en-CA'));
