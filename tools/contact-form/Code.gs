@@ -21,6 +21,8 @@ var DRAFT_SHEET = 'Digest draft';
 var FROM_NAME = 'Hōlus Nutrition Counselling';
 // Canada's anti-spam law needs a mailing address in every email. A PO box or business address is fine.
 var BUSINESS_ADDRESS = '[Your mailing address], Ottawa, Ontario';
+// Where the free guides live. Change to 'https://holus.ca' at launch.
+var SITE_URL = 'https://jusandberg.github.io/holuscolors';
 
 var TOPICS = {
   'intro-chat': 'Free 15-minute introductory chat',
@@ -120,7 +122,12 @@ function digestSignup_(p) {
     to: email, name: FROM_NAME, replyTo: SEND_TO,
     subject: 'Welcome to the Hōlus Digest',
     htmlBody: emailHtml_('Welcome' + (name ? ', ' + name : '') + '!',
-      '<p>Thanks for joining. Once a month you’ll get one short, useful read about food and your body, a myth cleared up, and what’s in season in Ontario.</p><p>No spam, and you can leave anytime.</p><p>Juliana</p>', id)
+      '<p>Thanks for joining. Once a month you’ll get one short, useful read about food and your body, a myth cleared up, and what’s in season in Ontario.</p>' +
+      '<p><strong>Your free guides:</strong></p><ul>' +
+      '<li><a href="' + SITE_URL + '/assets/guides/build-your-plate.pdf">Build your plate</a></li>' +
+      '<li><a href="' + SITE_URL + '/assets/guides/in-season-ontario.pdf">In season in Ontario</a></li>' +
+      '<li><a href="' + SITE_URL + '/assets/guides/pantry-staples.pdf">Pantry staples</a></li></ul>' +
+      '<p>No spam, and you can leave anytime.</p><p>Juliana</p>', id)
   });
   return reply_(true);
 }
