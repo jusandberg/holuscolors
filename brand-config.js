@@ -27,7 +27,7 @@
     appsScriptUrl: 'https://script.google.com/macros/s/AKfycbx7uOMu_RC3sn9Sc47GigbJkN70UPlPNtikVx2RbJdjb3xz1Z6Vv4ZGULPa9BgTcJ1xIg/exec',
     formspreeId: null,
     // Digest sign-up boxes stay hidden until the updated Apps Script (with the Digest part) is deployed.
-    digestSignup: false,
+    digestSignup: true,
     replyEmail: 'hello@holus.ca'
   });
 
