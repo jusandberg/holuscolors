@@ -31,7 +31,7 @@ button:focus-visible,a:focus-visible,g:focus-visible{outline:3px solid #a9b8a5;o
 @keyframes beat{0%,60%,100%{transform:scale(1)}15%{transform:scale(1.16)}30%{transform:scale(1.03)}45%{transform:scale(1.12)}}
 @keyframes churn{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
 @keyframes ripple{to{stroke-dashoffset:-36}}
-.b-map{--st1:#f0c4b5;--st2:#bd8170;--li1:#cf9789;--li2:#8f5548;--co1:#b3c2ca;--co2:#667f8c;--in1:#d3dccf;--in2:#7b8f76;--pa1:#ecdcae;--pa2:#c7a968;--ga1:#bccab0;--ga2:#718a64;--ki1:#d8a093;--ki2:#a4604f;--bl1:#ecd9a0;--bl2:#c0a058;--ov1:#dbbcc6;--ov2:#a3788a;--lu1:#e6bfb7;--lu2:#b67f76;--he1:#e39a89;--he2:#a84f42;--br1:#e4cbd2;--br2:#a48696;--va1:#c9b7ce;--va2:#9c8aa2;--ly1:#c9dae2;--ly2:#7f9aa8;--bo1:#fbf7ec;--bo2:#d5ccb4;--ti1:#d99f92;--ti2:#a05e50;--sk1:#a9c0cc;--sk2:#71836d;--figo:.34;--route:#fff;--note:#c7d2c4;background:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px) 0 0/22px 22px,radial-gradient(110% 100% at 42% 40%,#3b5562 0%,#243341 46%,#16191c 100%)!important;border-color:transparent!important;transition:background .4s}
+.b-map{--st1:#f0c4b5;--st2:#bd8170;--li1:#cf9789;--li2:#8f5548;--co1:#b3c2ca;--co2:#667f8c;--in1:#d3dccf;--in2:#7b8f76;--pa1:#ecdcae;--pa2:#c7a968;--ga1:#bccab0;--ga2:#718a64;--ki1:#d8a093;--ki2:#a4604f;--bl1:#ecd9a0;--bl2:#c0a058;--ov1:#dbbcc6;--ov2:#a3788a;--lu1:#e6bfb7;--lu2:#b67f76;--he1:#e39a89;--he2:#a84f42;--br1:#e4cbd2;--br2:#a48696;--va1:#c9b7ce;--va2:#9c8aa2;--ly1:#c9dae2;--ly2:#7f9aa8;--bo1:#fbf7ec;--bo2:#d5ccb4;--ti1:#d99f92;--ti2:#a05e50;--sk1:#c5cacb;--sk2:#8b9497;--figo:.34;--route:#fff;--note:#c7d2c4;background:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.4px) 0 0/22px 22px,radial-gradient(110% 100% at 42% 40%,#33383d 0%,#22262a 46%,#16191c 100%)!important;border-color:transparent!important;transition:background .4s}
 .b-map[data-look=light]{--st1:#efbfae;--st2:#cf8370;--li1:#b98274;--li2:#85493d;--co1:#c3d0d6;--co2:#8299a5;--in1:#f0c9bb;--in2:#d29a88;--pa1:#e6d29b;--pa2:#c1a152;--ga1:#a8b99b;--ga2:#6c855f;--ki1:#cc998c;--ki2:#9c5f52;--bl1:#e8d197;--bl2:#c0994a;--ov1:#dcb4c1;--ov2:#ab7488;--lu1:#eec6be;--lu2:#cd8f84;--he1:#dd9080;--he2:#a84f42;--br1:#e8ccd0;--br2:#b98f9c;--va1:#b9a5bf;--va2:#85708c;--ly1:#b5cbd5;--ly2:#7391a0;--bo1:#efe8d3;--bo2:#cfc3a0;--ti1:#d69a8c;--ti2:#a7685a;--sk1:#e7ecef;--sk2:#d5dee2;--figo:1;--route:#4b5d49;--note:#596166;background:#f5f5f7!important}
 .b-look{position:absolute;right:14px;top:14px;z-index:4;height:36px;padding:0 14px;border:0;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;font:700 13px Manrope,sans-serif}[data-look=light] .b-look{background:#fff;color:#243341}
 .b-breathe,.b-beat,.b-churn{transform-box:fill-box;transform-origin:center}.b-breathe{animation:breathe 4.2s ease-in-out infinite}.b-beat{animation:beat 1.5s infinite}.b-churn{animation:churn 4s ease-in-out infinite}.b-flow{animation:flow 1.8s linear infinite}
@@ -46,7 +46,7 @@ html:not(.in-hub) [data-hub-home]{display:none!important}
       <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}"><div style="font:600 16px/1.3 Manrope,sans-serif;color:#4b5d49">{{ L.title }}</div></sc-if>
     </div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
-      <a href="../digest/index.html#learn" style="display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:0 16px;height:44px;font:700 15px Manrope,sans-serif;text-decoration:none;white-space:nowrap;border:1px solid #dfe4de;background:#fff;color:#243341" style-hover="background:#eef2ed">Back to the site</a><a href="#home" data-hub-home style="display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:0 16px;height:44px;font:700 15px Manrope,sans-serif;text-decoration:none;white-space:nowrap;background:#243341;color:#fff" style-hover="background:#16191c;color:#fff"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19Z" fill="currentColor"></path></svg>Home</a>
+      <a href="../digest/index.html#learn" style="display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:0 16px;height:44px;font:700 15px Manrope,sans-serif;text-decoration:none;white-space:nowrap;border:1px solid #dfe4de;background:#fff;color:#243341" style-hover="background:#eef2ed">Back to the site</a><a href="#home" data-hub-home style="display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:0 16px;height:44px;font:700 15px Manrope,sans-serif;text-decoration:none;white-space:nowrap;background:#16191c;color:#fff" style-hover="background:#16191c;color:#fff"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19Z" fill="currentColor"></path></svg>Home</a>
       <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ togglePresenter }}" aria-pressed="{{ presenterStr }}" style="border:1px solid #dfe4de;border-radius:999px;background:#fff;color:#243341;padding:8px 15px;font-weight:600;font-size:14px" style-hover="background:#eef2ed;border-color:#71836d">{{ presenterLabel }}</button></sc-if>
     </div>
   </header>
@@ -136,7 +136,7 @@ html:not(.in-hub) [data-hub-home]{display:none!important}
           </sc-if>
           <div style="display:flex;align-items:center;gap:8px;margin-top:2px">
             <button type="button" onClick="{{ prev }}" disabled="{{ atStart }}" aria-label="Previous stop" style="width:44px;height:44px;flex:none;border:1px solid #dfe4de;border-radius:50%;background:#fff;color:#243341;font-size:18px">←</button>
-            <button type="button" onClick="{{ next }}" style="flex:1;height:44px;border:0;border-radius:999px;background:#243341;color:#fff;font:700 15px Manrope,sans-serif">{{ nextLabel }}</button>
+            <button type="button" onClick="{{ next }}" style="flex:1;height:44px;border:0;border-radius:999px;background:#16191c;color:#fff;font:700 15px Manrope,sans-serif">{{ nextLabel }}</button>
           </div>
         </div>
       </sc-if>
@@ -220,7 +220,7 @@ html:not(.in-hub) [data-hub-home]{display:none!important}
 
       <div style="margin-top:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap">
         <button type="button" onClick="{{ prev }}" disabled="{{ atStart }}" aria-label="Previous stop" style="width:48px;height:48px;border:1px solid #dfe4de;border-radius:50%;background:#fff;color:#243341;font-size:20px;line-height:1" style-hover="background:#eef2ed;border-color:#71836d">←</button>
-        <button type="button" onClick="{{ next }}" style="height:48px;padding:0 24px;border:1px solid #243341;border-radius:999px;background:#243341;color:#ffffff;font:700 15px Manrope,sans-serif" style-hover="background:#4b5d49;border-color:#4b5d49">{{ nextLabel }}</button>
+        <button type="button" onClick="{{ next }}" style="height:48px;padding:0 24px;border:1px solid #243341;border-radius:999px;background:#16191c;color:#ffffff;font:700 15px Manrope,sans-serif" style-hover="background:#4b5d49;border-color:#4b5d49">{{ nextLabel }}</button>
       </div>
     </div>
     </sc-if>
@@ -441,7 +441,7 @@ class Component extends DCLogic {
       hasFoods: foods.length > 1,
       foodChips: foods.map((x, k) => {
         const on = k === this.state.food;
-        return { name: x.name, c: x.colors[0], pressed: String(on), bg: on ? '#243341' : '#fff', fg: on ? '#ffffff' : '#243341', edge: on ? (this.state.mobile && !this.state.light ? '#ffffff' : '#243341') : '#dfe4de',
+        return { name: x.name, c: x.colors[0], pressed: String(on), bg: on ? '#16191c' : '#fff', fg: on ? '#ffffff' : '#243341', edge: on ? (this.state.mobile && !this.state.light ? '#ffffff' : '#243341') : '#dfe4de',
           pick: () => { if (k === this.state.food) return; this.stopPlay(); this.setState(st => ({ prevFood: st.food, food: k, i: 0 }), () => this.sync()); } };
       }),
       o, f, pick, sc, vis,

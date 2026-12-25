@@ -27,7 +27,7 @@ html:not(.in-hub) [data-hub-home]{display:none!important}
 <div style="min-height:100vh;background:#ffffff">
   <header style="position:sticky;top:0;z-index:20;background:#fff;min-height:72px;padding:14px clamp(18px,4vw,56px);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #dfe4de">
     <div style="font:300 28px/1 Manrope,sans-serif;letter-spacing:-.05em;color:#243341">hōlus.<span style="display:block;margin-top:6px;color:#4b5d49;font:700 9px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase">Teaching hub</span></div>
-    <a href="#home" data-hub-home style="display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:0 16px;height:44px;font:700 15px Manrope,sans-serif;text-decoration:none;white-space:nowrap;background:#243341;color:#fff" style-hover="background:#16191c;color:#fff"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19Z" fill="currentColor"></path></svg>Home</a>
+    <a href="#home" data-hub-home style="display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:0 16px;height:44px;font:700 15px Manrope,sans-serif;text-decoration:none;white-space:nowrap;background:#16191c;color:#fff" style-hover="background:#16191c;color:#fff"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:none"><path d="M4 11 12 4l8 7v8a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19Z" fill="currentColor"></path></svg>Home</a>
   </header>
 
   <section style="background:#f7f8f6;border-bottom:1px solid #dfe4de">
@@ -55,7 +55,7 @@ html:not(.in-hub) [data-hub-home]{display:none!important}
           <span style="align-self:flex-start;display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:999px;background:{{ l.c.light }};color:{{ l.c.deep }};font:700 11px/1 Manrope,sans-serif;letter-spacing:.04em"><i style="width:8px;height:8px;border-radius:50%;background:{{ l.c.base }}"></i>{{ l.theme }}</span>
           <h2 style="margin:4px 0 0;font:800 21px/1.15 Manrope,sans-serif;letter-spacing:-.025em;color:#16191c;text-wrap:balance">{{ l.title }}</h2>
           <p style="margin:0;color:#596166;font-size:14px;line-height:1.5;text-wrap:pretty">{{ l.blurb }}</p>
-          <span style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:#4b5d49;font:700 13px Manrope,sans-serif"><span>{{ l.kind }}</span><span style="display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#243341;color:#fff;font-size:14px">→</span></span>
+          <span style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;color:#4b5d49;font:700 13px Manrope,sans-serif"><span>{{ l.kind }}</span><span style="display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#16191c;color:#fff;font-size:14px">→</span></span>
         </a>
       </sc-for>
     </div>
@@ -83,7 +83,7 @@ class Component extends DCLogic {
     const f = this.state.filter;
     const chip = (name, dot, count) => {
       const on = name === f;
-      return { name, dot, count, pressed: String(on), bg: on ? '#243341' : '#fff', fg: on ? '#fff' : '#16191c', edge: on ? '#243341' : '#dfe4de', pick: () => this.setState({ filter: name }) };
+      return { name, dot, count, pressed: String(on), bg: on ? '#16191c' : '#fff', fg: on ? '#fff' : '#16191c', edge: on ? '#243341' : '#dfe4de', pick: () => this.setState({ filter: name }) };
     };
     return {
       filters: [chip('All', '#c7d2c4', ready.length), ...ORDER.map(t => chip(t, THEMES[t].base, ready.filter(l => l.theme === t).length)).filter(x => x.count)],
