@@ -121,13 +121,7 @@ function digestSignup_(p) {
   MailApp.sendEmail({
     to: email, name: FROM_NAME, replyTo: SEND_TO,
     subject: 'Welcome to the Hōlus Digest',
-    htmlBody: emailHtml_('Welcome' + (name ? ', ' + name : '') + '!',
-      '<p>Thanks for joining. You’ll get the latest in nutrition, food and research in plain language, a myth cleared up, and what’s in season in Ontario.</p>' +
-      '<p><strong>Your free guides:</strong></p><ul>' +
-      '<li><a href="' + SITE_URL + '/assets/guides/build-your-plate.pdf">Build your plate</a></li>' +
-      '<li><a href="' + SITE_URL + '/assets/guides/in-season-ontario.pdf">In season in Ontario</a></li>' +
-      '<li><a href="' + SITE_URL + '/assets/guides/pantry-staples.pdf">Pantry staples</a></li></ul>' +
-      '<p>No spam, and you can leave anytime.</p><p>Juliana</p>', id)
+    htmlBody: emailHtml_('Welcome' + (name ? ', ' + name : '') + '.', welcomeInner_(), id)
   });
   return reply_(true);
 }
@@ -177,15 +171,50 @@ function send_(testOnly) {
   d.getRange('B1').setValue('Sent to ' + sent + ' on ' + new Date().toLocaleDateString('en-CA'));
 }
 
+// Email look: matches the website (white card on soft grey, charcoal text, palette dots).
+var F_ = "font-family:Manrope,'Helvetica Neue',Helvetica,Arial,sans-serif;";
+
+function welcomeInner_() {
+  var g = [['build-your-plate', 'Build your plate', 'A simple way to put a balanced meal together'],
+           ['in-season-ontario', 'In season in Ontario', 'What’s fresh each month, all year'],
+           ['pantry-staples', 'Pantry staples', 'A starter list for easy meals on busy days']];
+  var rows = g.map(function (x) {
+    return '<tr><td style="padding:0 0 10px"><a href="' + SITE_URL + '/assets/guides/' + x[0] + '.pdf" style="text-decoration:none;color:#16191c">' +
+      '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;border-radius:16px"><tr>' +
+      '<td width="64" style="padding:12px 0 12px 12px"><img src="' + SITE_URL + '/assets/shop/' + x[0] + '.jpg" width="44" height="57" alt="" style="display:block;border-radius:6px;border:0"></td>' +
+      '<td style="padding:12px 14px;' + F_ + '"><div style="font-size:15px;font-weight:700;color:#16191c">' + x[1] + '</div>' +
+      '<div style="font-size:13px;color:#6e6e73;margin-top:2px">' + x[2] + '</div></td>' +
+      '<td width="44" align="right" style="padding:12px 14px 12px 0"><div style="width:30px;height:30px;line-height:30px;border-radius:50%;background:#ffffff;text-align:center;' + F_ + 'font-size:15px;font-weight:700;color:#16191c">↓</div></td>' +
+      '</tr></table></a></td></tr>';
+  }).join('');
+  return '<p style="margin:0 0 22px">Thanks for joining. You’ll get the latest in nutrition, food and research in plain language, a myth cleared up, and what’s in season in Ontario.</p>' +
+    '<p style="margin:0 0 12px;font-size:11px;font-weight:700;letter-spacing:2px;color:#6e6e73">YOUR FREE GUIDES</p>' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + rows + '</table>' +
+    '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:18px 0 26px"><tr><td style="background:#16191c;border-radius:999px">' +
+    '<a href="' + SITE_URL + '/digest/" style="display:inline-block;padding:13px 24px;' + F_ + 'font-size:14px;font-weight:700;color:#ffffff;text-decoration:none">Explore the Digest</a></td></tr></table>' +
+    '<p style="margin:0">Talk soon,</p><p style="margin:4px 0 0"><strong>Juliana dos Santos</strong><br><span style="color:#6e6e73">Nutrition Counsellor · hōlus.</span></p>';
+}
+
 function emailHtml_(heading, inner, id) {
   var unsub = ScriptApp.getService().getUrl() + '?action=unsubscribe&id=' + encodeURIComponent(id);
-  return '<div style="font-family:Helvetica,Arial,sans-serif;max-width:560px;margin:0 auto;color:#16191c;line-height:1.6">' +
-    '<p style="font-size:26px;font-weight:300;letter-spacing:-1px;margin:0 0 4px">hōlus.</p>' +
-    '<p style="font-size:10px;letter-spacing:2px;color:#4b5d49;margin:0 0 24px">NUTRITION COUNSELLING</p>' +
-    '<h1 style="font-size:22px;margin:0 0 12px">' + heading + '</h1>' + inner +
-    '<hr style="border:0;border-top:1px solid #e8e8ed;margin:28px 0 12px">' +
-    '<p style="font-size:12px;color:#6e6e73">' + FROM_NAME + ' · ' + BUSINESS_ADDRESS + ' · <a href="https://holus.ca" style="color:#6e6e73">holus.ca</a><br>' +
-    'You’re getting this because you joined the Hōlus Digest. <a href="' + unsub + '" style="color:#6e6e73">Unsubscribe</a></p></div>';
+  var dots = ['#71836d', '#8aa3b0', '#9c8aa2', '#b4877b', '#c7b07a'].map(function (c) {
+    return '<td style="padding-right:6px"><div style="width:8px;height:8px;border-radius:50%;background:' + c + '"></div></td>';
+  }).join('');
+  return '<div style="margin:0;padding:0;background:#f5f5f7">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7"><tr><td align="center" style="padding:32px 14px">' +
+    '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px">' +
+    '<tr><td style="padding:0 6px 18px;' + F_ + '"><a href="https://holus.ca" style="text-decoration:none;color:#16191c">' +
+      '<div style="font-size:30px;font-weight:300;letter-spacing:-1.3px;line-height:1">hōlus.</div>' +
+      '<div style="font-size:9px;font-weight:700;letter-spacing:2.4px;color:#4b5d49;margin-top:7px">NUTRITION COUNSELLING</div></a></td></tr>' +
+    '<tr><td style="background:#ffffff;border-radius:24px;padding:30px 24px;' + F_ + 'font-size:15px;line-height:1.6;color:#16191c">' +
+      '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-bottom:18px"><tr>' + dots + '</tr></table>' +
+      '<h1 style="margin:0 0 14px;font-size:28px;line-height:1.1;font-weight:800;letter-spacing:-1px;color:#16191c">' + heading + '</h1>' + inner +
+    '</td></tr>' +
+    '<tr><td align="center" style="padding:22px 10px 0;' + F_ + 'font-size:12px;line-height:1.6;color:#8a8f94">' +
+      FROM_NAME + ' · ' + BUSINESS_ADDRESS + '<br>' +
+      'You’re getting this because you joined the Hōlus Digest on <a href="https://holus.ca" style="color:#8a8f94">holus.ca</a>.<br>' +
+      '<a href="' + unsub + '" style="color:#8a8f94">Unsubscribe</a></td></tr>' +
+    '</table></td></tr></table></div>';
 }
 
 function page_(title, text) {
