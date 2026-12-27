@@ -17,7 +17,7 @@ Static site on GitHub Pages (served from `main`). Self-contained HTML, no build 
 
 ## Content
 
-- Juliana’s title is **Nutrition Counsellor** (Canadian spelling), not Nutritionist.
+- The practice is **hōlus. Nutrition** and Juliana’s title is **Nutrition Consultant**, not Nutritionist (changed 27 December 2026). The older pages outside `golden/` still show the previous name and title.
 - Plain, natural wording. Canadian spelling. Never name, suggest or imply a diagnosis or condition.
 - Every page keeps `<meta name="robots" content="noindex, nofollow">`.
 
