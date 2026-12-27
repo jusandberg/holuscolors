@@ -18,7 +18,7 @@ var SHEET_NAME = 'Website enquiries';     // tab name in the linked Google Sheet
 // ---- Digest settings ----
 var DIGEST_SHEET = 'Digest subscribers';
 var DRAFT_SHEET = 'Digest draft';
-var FROM_NAME = 'Hōlus Nutrition Counselling';
+var FROM_NAME = 'Hōlus Nutrition';
 // Canada's anti-spam law needs a mailing address in every email. A PO box or business address is fine.
 var BUSINESS_ADDRESS = '[Street, unit, town, Ontario, postal code]';
 // Where the website, the guides and the email pictures live. Change to 'https://holus.ca' at launch.
@@ -215,7 +215,7 @@ function welcomeInner_() {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + rows + '</table>' +
     '<table role="presentation" cellpadding="0" cellspacing="0" style="margin:14px 0 36px"><tr><td bgcolor="#16191c" style="background:#16191c;border-radius:999px">' +
     '<a href="' + SITE_URL + '/#digest" style="display:inline-block;padding:15px 28px;' + F_ + 'font-size:16px;font-weight:700;letter-spacing:-.2px;color:#ffffff;text-decoration:none">Read the Digest</a></td></tr></table>' +
-    '<p style="margin:0">Talk soon,</p><p style="margin:4px 0 0;color:#16191c"><strong style="' + F_ + '">Juliana dos Santos</strong><br><span style="color:#3c4247">Nutrition Counsellor</span></p>';
+    '<p style="margin:0">Talk soon,</p><p style="margin:4px 0 0;color:#16191c"><strong style="' + F_ + '">Juliana dos Santos</strong><br><span style="color:#3c4247">Nutrition Consultant</span></p>';
 }
 
 function emailHtml_(heading, inner, id) {
@@ -224,7 +224,7 @@ function emailHtml_(heading, inner, id) {
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f8f5ef" style="background:#f8f5ef"><tr><td align="center">' +
     '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px">' +
     '<tr><td bgcolor="#16191c" style="background:#16191c"><a href="' + SITE_URL + '/" style="text-decoration:none;' + F_ + 'font-size:30px;color:#ffffff">' +
-      '<img src="' + SITE_URL + '/img/email-top.jpg" width="600" alt="hōlus. Nutrition Counselling" style="display:block;width:100%;height:auto;border:0"></a></td></tr>' +
+      '<img src="' + SITE_URL + '/img/email-top.jpg" width="600" alt="hōlus. Nutrition" style="display:block;width:100%;height:auto;border:0"></a></td></tr>' +
     '<tr><td style="padding:40px 34px 20px;' + B_ + 'font-size:17px;line-height:1.6;color:#3c4247">' +
       '<h1 style="margin:0 0 14px;' + F_ + 'font-size:36px;line-height:1.08;font-weight:700;letter-spacing:-1.7px;color:#16191c">' + heading + '</h1>' + inner +
     '</td></tr>' +
